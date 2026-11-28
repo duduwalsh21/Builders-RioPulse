@@ -1,0 +1,14 @@
+.git/
+.next/
+node_modules/
+.env*
+!.env.example
+data/
+.impeccable/review/
+reports/
+tools/
+coverage/
+playwright-report/
+test-results/
+**/__pycache__/
+*.tsbuildinfo

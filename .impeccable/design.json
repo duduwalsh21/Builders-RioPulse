@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-28T18:43:26.216533+00:00",
+  "title": "Rio Pulse — sistema de interface",
+  "extensions": {
+    "shadows": [
+      {
+        "name": "panel-light",
+        "value": "0px 4px 15px 0px hsl(0 0% 0% / 0.07)",
+        "purpose": "Painéis no tema claro."
+      },
+      {
+        "name": "panel-dark",
+        "value": "0px 10px 25px 0px hsl(0 0% 0% / 0.07)",
+        "purpose": "Painéis no tema escuro."
+      }
+    ],
+    "motion": [
+      {
+        "name": "background",
+        "value": "150ms ease-out",
+        "purpose": "Feedback de controles; desativado com redução de movimento."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "mobile",
+        "value": "600px"
+      },
+      {
+        "name": "stack",
+        "value": "900px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ação principal",
+      "kind": "button",
+      "html": "<button class=\"ds-primary\">Aprovar e publicar</button>",
+      "css": ":root{--font-sans:\"Inter\", sans-serif;--primary:oklch(0.5828 0.2188 258.8797);--primary-foreground:oklch(0.967 0.0029 264.5419);--radius:1.4rem;--ring:oklch(0.5565 0.243 261.9529);--demo-amber:oklch(.43 .1 75);--demo-amber-bg:oklch(.97 .04 85)}.dark{--font-sans:\"Inter\", sans-serif;--primary:oklch(0.5828 0.2188 258.8797);--primary-foreground:oklch(1 0 0);--radius:1.4rem;--ring:oklch(0.7034 0.1543 265.1217);--demo-amber:oklch(.85 .1 85);--demo-amber-bg:oklch(.25 .035 75)}.ds-primary{background:color-mix(in oklch, var(--primary) 94%, black);color:var(--primary-foreground);padding:8px 14px;border:1px solid color-mix(in oklch, var(--primary) 94%, black);border-radius:calc(var(--radius) - 2px);min-height:40px;font:600 14px var(--font-sans);cursor:pointer}.ds-primary:hover{background:color-mix(in oklch, var(--primary) 90%, black)}.ds-primary:focus-visible{outline:3px solid var(--ring);outline-offset:3px}"
+    },
+    {
+      "name": "Campo",
+      "kind": "input",
+      "html": "<label class=\"ds-label\">Texto do aviso<input class=\"ds-input\" placeholder=\"Situação da linha\"></label>",
+      "css": ":root{--card:oklch(1 0 0);--font-sans:\"Inter\", sans-serif;--foreground:oklch(0.1615 0.0105 285.1663);--input:oklch(0.9163 0.0162 286.0759);--primary:oklch(0.5828 0.2188 258.8797);--radius:1.4rem;--ring:oklch(0.5565 0.243 261.9529);--demo-amber:oklch(.43 .1 75);--demo-amber-bg:oklch(.97 .04 85)}.dark{--card:oklch(0.1809 0.0052 248.1162);--font-sans:\"Inter\", sans-serif;--foreground:oklch(0.9643 0.0083 271.3283);--input:oklch(0.2989 0.0165 275.4735);--primary:oklch(0.5828 0.2188 258.8797);--radius:1.4rem;--ring:oklch(0.7034 0.1543 265.1217);--demo-amber:oklch(.85 .1 85);--demo-amber-bg:oklch(.25 .035 75)}.ds-label{display:flex;flex-direction:column;gap:6px;color:var(--foreground);font:600 13px var(--font-sans)}.ds-input{background:var(--card);color:var(--foreground);padding:8px 10px;border:1px solid var(--input);border-radius:calc(var(--radius) - 2px);min-height:40px;font:14px var(--font-sans);caret-color:color-mix(in oklch, var(--primary) 94%, black)}.ds-input:focus-visible{outline:3px solid var(--ring);outline-offset:3px}"
+    },
+    {
+      "name": "Navegação",
+      "kind": "nav",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\">Operação</a><a href=\"#\">Ponto Vivo</a></nav>",
+      "css": ":root{--font-sans:\"Inter\", sans-serif;--muted-foreground:oklch(0.5052 0.0379 284.964);--radius:1.4rem;--ring:oklch(0.5565 0.243 261.9529);--sidebar:oklch(0.9946 0.0026 286.3519);--sidebar-accent:oklch(0.9634 0.0175 279.0619);--demo-amber:oklch(.43 .1 75);--demo-amber-bg:oklch(.97 .04 85)}.dark{--font-sans:\"Inter\", sans-serif;--muted-foreground:oklch(0.7364 0.0183 248.0773);--radius:1.4rem;--ring:oklch(0.7034 0.1543 265.1217);--sidebar:oklch(0.1809 0.0052 248.1162);--sidebar-accent:oklch(0.2753 0.0392 259.3583);--demo-amber:oklch(.85 .1 85);--demo-amber-bg:oklch(.25 .035 75)}.ds-nav{display:flex;gap:8px;padding:16px;background:var(--sidebar)}.ds-nav a{color:var(--muted-foreground);text-decoration:none;padding:10px 16px;border-radius:calc(var(--radius) - 2px);font:14px var(--font-sans)}.ds-nav a:hover{background:var(--sidebar-accent)}.ds-nav a:focus-visible{outline:3px solid var(--ring);outline-offset:3px}"
+    },
+    {
+      "name": "Evidência mista",
+      "kind": "chip",
+      "html": "<span class=\"ds-badge\">Evidência mista</span>",
+      "css": ":root{--font-sans:\"Inter\", sans-serif;--radius:1.4rem;--demo-amber:oklch(.43 .1 75);--demo-amber-bg:oklch(.97 .04 85)}.dark{--font-sans:\"Inter\", sans-serif;--radius:1.4rem;--demo-amber:oklch(.85 .1 85);--demo-amber-bg:oklch(.25 .035 75)}.ds-badge{display:inline-block;padding:3px 8px;border-radius:calc(var(--radius) - 4px);color:var(--demo-amber);background:var(--demo-amber-bg);font:600 11px var(--font-sans)}"
+    },
+    {
+      "name": "Painel",
+      "kind": "card",
+      "html": "<section class=\"ds-panel\"><h2>Evidência</h2><p>Passagens disponíveis no relógio simulado.</p></section>",
+      "css": ":root{--card:oklch(1 0 0);--font-sans:\"Inter\", sans-serif;--foreground:oklch(0.1615 0.0105 285.1663);--radius:1.4rem;--shadow-xs:0px 4px 15px 0px hsl(0 0% 0% / 0.07);--demo-amber:oklch(.43 .1 75);--demo-amber-bg:oklch(.97 .04 85)}.dark{--card:oklch(0.1809 0.0052 248.1162);--font-sans:\"Inter\", sans-serif;--foreground:oklch(0.9643 0.0083 271.3283);--radius:1.4rem;--shadow-xs:0px 10px 25px 0px hsl(0 0% 0% / 0.07);--demo-amber:oklch(.85 .1 85);--demo-amber-bg:oklch(.25 .035 75)}.ds-panel{padding:24px;box-shadow:var(--shadow-xs);border-radius:var(--radius);background:var(--card);color:var(--foreground);font:14px/1.5 var(--font-sans)}.ds-panel h2{font-size:20px;margin:0 0 12px}.ds-panel p{margin:0}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Horários e passagens legíveis",
+    "overview": "Interface operacional para uma apresentação em ambiente iluminado. A pessoa encontra o relógio, escolhe uma ocorrência, examina a evidência e decide.",
+    "keyCharacteristics": [
+      "Horários legíveis",
+      "Evidência antes da decisão",
+      "Origem sintética explícita"
+    ],
+    "rules": [],
+    "dos": [
+      "Mostrar o horário como simulado e no fuso do Rio."
+    ],
+    "donts": [
+      "Nunca apresentar embarques como lotação.",
+      "Nunca apresentar a recomendação da IA como publicação já realizada."
+    ]
+  }
+}

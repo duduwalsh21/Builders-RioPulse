@@ -1,0 +1,42 @@
+{
+  "testado_em": "2026-11-28T19:25:55.421Z",
+  "evento_id": 94881,
+  "rodada": "3c73fb18-b0f0-47a5-a75b-64e9cc059c5f",
+  "http": 200,
+  "resultado": {
+    "ok": true,
+    "desatualizada": false,
+    "manual": false
+  },
+  "modelo": "groq/openai/gpt-oss-20b",
+  "status": "concluida",
+  "diagnostico": "Nenhuma passagem registrada nas últimas 17,7 min, acima do intervalo histórico. Evidência não comprova ausência de atendimento.",
+  "recomendacao": "nao_publicar",
+  "texto_sugerido": "Nenhuma passagem registrada nas últimas 17,7 min. Busque outra hora ou verifique no aplicativo.",
+  "consumo": [
+    {
+      "raw": {
+        "total_tokens": 2669,
+        "prompt_tokens": 2503,
+        "completion_tokens": 166,
+        "completion_tokens_details": {
+          "reasoning_tokens": 53
+        }
+      },
+      "modelo": "groq/openai/gpt-oss-20b",
+      "inputTokens": 2503,
+      "totalTokens": 2669,
+      "outputTokens": 166,
+      "inputTokenDetails": {
+        "noCacheTokens": 2503
+      },
+      "outputTokenDetails": {
+        "textTokens": 113,
+        "reasoningTokens": 53
+      }
+    }
+  ],
+  "avisos_antes": 0,
+  "avisos_depois": 0,
+  "gemini_testado": false
+}

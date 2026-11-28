@@ -1,0 +1,45 @@
+# Para ativar, copie para .github/workflows/ci.yml após autorizar o escopo workflow.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Testes, lint e build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+      # Apenas para importar os módulos no build. Não há banco nem segredos na CI.
+      DATABASE_URL: postgres://ci:ci@127.0.0.1:5432/rio_pulse_ci
+      DEMO_LOCAL: "false"
+      LLM_FREE_TIER_CONFIRMED: "false"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Testar motor e controle de acesso
+        run: npm test
+      - name: Verificar lint
+        run: npm run lint
+      - name: Compilar para produção
+        run: npm run build
+      - name: Verificar tipos, incluindo os gerados pelo Next.js
+        run: npm run typecheck

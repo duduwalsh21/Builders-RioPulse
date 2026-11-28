@@ -1,0 +1,209 @@
+{
+  "real": {
+    "passagens": 4912,
+    "eventos": 1561,
+    "elegiveis_ia": 1456,
+    "por_tipo": {
+      "comboio": 774,
+      "desvio": 16,
+      "buraco": 771
+    },
+    "botafogo_483": [
+      {
+        "chave": "buraco|B31024|ca49|65|17",
+        "tipo": "buraco",
+        "servico": "483",
+        "shape_id": "ca49",
+        "stop_id": "2020O00082C0",
+        "id_veiculo": null,
+        "detectado_em": 1795269600000,
+        "confianca": 0.82,
+        "origem": "real",
+        "evidencia": {
+          "resumo": "Sem passagem observada há 46.7 min; referência histórica 20.5 min.",
+          "observado_ate": 1795269870000,
+          "origem": "real",
+          "ultima_passagem": 1795267067000,
+          "intervalo_s": 2803,
+          "limiar_s": 2460,
+          "mediana_s": 1230,
+          "amostras": 7,
+          "fallback": true,
+          "veiculos_recentes": 5,
+          "veiculos_conhecidos": 5,
+          "ressalva": "Ausência de passagem observada não comprova ausência de atendimento."
+        },
+        "resolvido_em": 1795269900000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      },
+      {
+        "chave": "comboio|B31030|ca49|117|17",
+        "tipo": "comboio",
+        "servico": "483",
+        "shape_id": "ca49",
+        "stop_id": "2020O00082C0",
+        "id_veiculo": "B31075",
+        "detectado_em": 1795270740000,
+        "confianca": 0.82,
+        "origem": "real",
+        "evidencia": {
+          "resumo": "3 passagens próximas; último intervalo de 10 s.",
+          "observado_ate": 1795270890000,
+          "origem": "real",
+          "veiculos": [
+            "B31030",
+            "B31026",
+            "B31075"
+          ],
+          "instantes": [
+            1795270595000,
+            1795270687000,
+            1795270697000
+          ],
+          "limiar_s": 120
+        },
+        "resolvido_em": 1795270920000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      }
+    ],
+    "falhas_com_validacoes": []
+  },
+  "sintetico": {
+    "passagens": 4873,
+    "eventos": 1541,
+    "elegiveis_ia": 1428,
+    "por_tipo": {
+      "comboio": 742,
+      "desvio": 16,
+      "buraco": 781,
+      "sem_tracado_validacoes": 1,
+      "sem_gps_validacoes": 1
+    },
+    "botafogo_483": [
+      {
+        "chave": "buraco|B31024|ca49|65|17",
+        "tipo": "buraco",
+        "servico": "483",
+        "shape_id": "ca49",
+        "stop_id": "2020O00082C0",
+        "id_veiculo": null,
+        "detectado_em": 1795269600000,
+        "confianca": 0.82,
+        "origem": "mista",
+        "evidencia": {
+          "resumo": "Sem passagem observada há 46.7 min; referência histórica 20.5 min.",
+          "observado_ate": 1795269870000,
+          "origem": "mista",
+          "ultima_passagem": 1795267067000,
+          "intervalo_s": 2803,
+          "limiar_s": 2460,
+          "mediana_s": 1230,
+          "amostras": 7,
+          "fallback": true,
+          "veiculos_recentes": 5,
+          "veiculos_conhecidos": 5,
+          "ressalva": "Ausência de passagem observada não comprova ausência de atendimento."
+        },
+        "resolvido_em": 1795269900000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      },
+      {
+        "chave": "comboio|B31030|ca49|117|17",
+        "tipo": "comboio",
+        "servico": "483",
+        "shape_id": "ca49",
+        "stop_id": "2020O00082C0",
+        "id_veiculo": "B31075",
+        "detectado_em": 1795270740000,
+        "confianca": 0.82,
+        "origem": "mista",
+        "evidencia": {
+          "resumo": "3 passagens próximas; último intervalo de 10 s.",
+          "observado_ate": 1795270890000,
+          "origem": "mista",
+          "veiculos": [
+            "B31030",
+            "B31026",
+            "B31075"
+          ],
+          "instantes": [
+            1795270595000,
+            1795270687000,
+            1795270697000
+          ],
+          "limiar_s": 120
+        },
+        "resolvido_em": 1795270920000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      }
+    ],
+    "falhas_com_validacoes": [
+      {
+        "chave": "sem_tracado_validacoes|D86260|1795267860000",
+        "tipo": "sem_tracado_validacoes",
+        "servico": "867",
+        "shape_id": null,
+        "stop_id": "5151O00047C0",
+        "id_veiculo": "D86260",
+        "detectado_em": 1795268040000,
+        "confianca": 0.7,
+        "origem": "mista",
+        "evidencia": {
+          "resumo": "17 validações sintéticas recentes com GPS sem traçado válido.",
+          "observado_ate": 1795269030000,
+          "origem": "mista",
+          "validacoes_sinteticas": 17,
+          "ultimo_gps": 1795269000000,
+          "ressalva": "Cenário demonstrativo. As validações são derivadas do GPS de referência, sem integração com o Jaé."
+        },
+        "resolvido_em": 1795269060000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      },
+      {
+        "chave": "sem_gps_validacoes|D86261|1795267800000",
+        "tipo": "sem_gps_validacoes",
+        "servico": "867",
+        "shape_id": null,
+        "stop_id": "5152O00307C0",
+        "id_veiculo": "D86261",
+        "detectado_em": 1795268280000,
+        "confianca": 0.7,
+        "origem": "mista",
+        "evidencia": {
+          "resumo": "11 validações sintéticas recentes com GPS ausente/desatualizado.",
+          "observado_ate": 1795269030000,
+          "origem": "mista",
+          "validacoes_sinteticas": 11,
+          "ultimo_gps": 1795267800000,
+          "ressalva": "Cenário demonstrativo. As validações são derivadas do GPS de referência, sem integração com o Jaé."
+        },
+        "resolvido_em": 1795269060000,
+        "elegivel_ia": true,
+        "regra": "regras-v1"
+      }
+    ]
+  },
+  "validacoes_sinteticas": 15358,
+  "falhas": [
+    {
+      "id": "falha-demo-0",
+      "id_veiculo": "D86261",
+      "tipo": "sem_gps",
+      "inicio": 1795267800000,
+      "fim": 1795269000000
+    },
+    {
+      "id": "falha-demo-1",
+      "id_veiculo": "D86260",
+      "tipo": "sem_tracado",
+      "inicio": 1795267800000,
+      "fim": 1795269000000
+    }
+  ],
+  "nota": "Elegível não significa chamado: investigação requer operador e orçamento diário. Nenhuma IA foi chamada nesta avaliação."
+}

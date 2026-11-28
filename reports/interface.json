@@ -1,0 +1,106 @@
+{
+  "ok": true,
+  "navegador": "Chromium headless",
+  "checks": [
+    "Aprovação manual pela tela publica o mesmo aviso no ponto e no celular",
+    "Play sem senha a 30×; relógio e posições avançam; revisão pausa; reinício volta às 10h15",
+    "operacao 1440px: temas claro/escuro, troca por teclado e sem overflow",
+    "Tema persistido, filtro 483 e revisão da ocorrência em 1440px",
+    "ponto 1440px: temas claro/escuro, troca por teclado e sem overflow",
+    "passageiro 1440px: temas claro/escuro, troca por teclado e sem overflow",
+    "Ponto/passageiro 1440px; consentimento necessário; origem externa rejeitada; velocidade inválida rejeitada",
+    "operacao 390px: temas claro/escuro, troca por teclado e sem overflow",
+    "Tema persistido, filtro 483 e revisão da ocorrência em 390px",
+    "ponto 390px: temas claro/escuro, troca por teclado e sem overflow",
+    "passageiro 390px: temas claro/escuro, troca por teclado e sem overflow",
+    "Ponto/passageiro 390px; consentimento necessário; origem externa rejeitada; velocidade inválida rejeitada"
+  ],
+  "contraste_srgb": {
+    "claro": [
+      {
+        "foreground": "--foreground",
+        "background": "--background",
+        "ratio": 19.08
+      },
+      {
+        "foreground": "--muted-foreground",
+        "background": "--card",
+        "ratio": 5.92
+      },
+      {
+        "foreground": "--primary-foreground",
+        "background": "--button-primary",
+        "ratio": 4.63
+      },
+      {
+        "foreground": "--link-foreground",
+        "background": "--card",
+        "ratio": 5.77
+      },
+      {
+        "foreground": "--nav-active-foreground",
+        "background": "--sidebar-accent",
+        "ratio": 6.95
+      },
+      {
+        "foreground": "--green",
+        "background": "--green-bg",
+        "ratio": 7.56
+      },
+      {
+        "foreground": "--amber",
+        "background": "--amber-bg",
+        "ratio": 7.51
+      },
+      {
+        "foreground": "--red",
+        "background": "--red-bg",
+        "ratio": 5.39
+      }
+    ],
+    "escuro": [
+      {
+        "foreground": "--foreground",
+        "background": "--background",
+        "ratio": 17.86
+      },
+      {
+        "foreground": "--muted-foreground",
+        "background": "--card",
+        "ratio": 8.05
+      },
+      {
+        "foreground": "--primary-foreground",
+        "background": "--button-primary",
+        "ratio": 5.09
+      },
+      {
+        "foreground": "--link-foreground",
+        "background": "--card",
+        "ratio": 12.97
+      },
+      {
+        "foreground": "--nav-active-foreground",
+        "background": "--sidebar-accent",
+        "ratio": 10.55
+      },
+      {
+        "foreground": "--green",
+        "background": "--green-bg",
+        "ratio": 8.93
+      },
+      {
+        "foreground": "--amber",
+        "background": "--amber-bg",
+        "ratio": 10.14
+      },
+      {
+        "foreground": "--red",
+        "background": "--red-bg",
+        "ratio": 9.45
+      }
+    ]
+  },
+  "erros_javascript": [],
+  "capturas": "/tmp/rio-pulse-shots"
+}

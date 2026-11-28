@@ -1,0 +1,102 @@
+{
+  "medido_em": "2026-11-28T18:34:34.736Z",
+  "bytes": 34683927,
+  "mib": 33.08,
+  "limite_free_mb": 500,
+  "percentual_limite": 6.94,
+  "inclui_indices": true,
+  "tabelas": [
+    {
+      "tabela": "registro_gps",
+      "bytes": 8495104
+    },
+    {
+      "tabela": "validacao_sintetica",
+      "bytes": 5160960
+    },
+    {
+      "tabela": "passagem",
+      "bytes": 4882432
+    },
+    {
+      "tabela": "evento",
+      "bytes": 3776512
+    },
+    {
+      "tabela": "relogio",
+      "bytes": 1515520
+    },
+    {
+      "tabela": "tempo_trecho",
+      "bytes": 819200
+    },
+    {
+      "tabela": "intervalo_tipico",
+      "bytes": 671744
+    },
+    {
+      "tabela": "ponto_trajeto",
+      "bytes": 188416
+    },
+    {
+      "tabela": "trajeto",
+      "bytes": 147456
+    },
+    {
+      "tabela": "ponto",
+      "bytes": 131072
+    },
+    {
+      "tabela": "aviso_ponto",
+      "bytes": 49152
+    },
+    {
+      "tabela": "decisao",
+      "bytes": 49152
+    },
+    {
+      "tabela": "aviso",
+      "bytes": 49152
+    },
+    {
+      "tabela": "__drizzle_migrations",
+      "bytes": 32768
+    },
+    {
+      "tabela": "falha_sintetica",
+      "bytes": 32768
+    },
+    {
+      "tabela": "cartao_demo",
+      "bytes": 32768
+    },
+    {
+      "tabela": "linha",
+      "bytes": 32768
+    },
+    {
+      "tabela": "usuario",
+      "bytes": 32768
+    },
+    {
+      "tabela": "veiculo",
+      "bytes": 32768
+    },
+    {
+      "tabela": "investigacao",
+      "bytes": 24576
+    },
+    {
+      "tabela": "mensagem",
+      "bytes": 16384
+    },
+    {
+      "tabela": "consumo_ia",
+      "bytes": 16384
+    },
+    {
+      "tabela": "lembrete",
+      "bytes": 16384
+    }
+  ]
+}

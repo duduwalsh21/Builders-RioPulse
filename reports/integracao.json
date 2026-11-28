@@ -1,0 +1,26 @@
+{
+  "ok": true,
+  "segundos": 11.51,
+  "checks": [
+    "causalidade",
+    "tick concorrente idempotente",
+    "buraco 483",
+    "publicação humana",
+    "decisão concorrente única",
+    "expiração de aviso",
+    "comboio de três ônibus",
+    "encerramento sem aviso",
+    "IA ausente em modo manual",
+    "autorização",
+    "reset em cascata",
+    "templates preservados",
+    "falhas sintéticas independentes"
+  ],
+  "buraco_detectado_em": "2026-11-21T14:00:00.000Z",
+  "passagens_comboio": [
+    1795270595000,
+    1795270687000,
+    1795270697000
+  ],
+  "rodada_anterior": "a1ddef97-724f-4861-bf28-65ddc307c693"
+}

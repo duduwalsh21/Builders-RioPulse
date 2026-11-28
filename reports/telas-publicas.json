@@ -1,0 +1,13 @@
+{
+  "ok": true,
+  "checks": [
+    "Mesmo aviso nas telas de celular e ponto; remoção refletida nas duas telas (respostas de teste isoladas)",
+    "Cartão fictício exige consentimento explícito e permite revogação; nenhuma alteração no banco",
+    "Celular sem controles administrativos; 320/390/1440px sem overflow; tema claro/escuro; estados vazio, erro e reconexão",
+    "Prefeitura incorpora as rotas reais de ponto/celular e troca o ponto sem manter dados do anterior",
+    "Dossiê mostra o texto no componente público e identifica a prévia como não publicada"
+  ],
+  "erros_javascript": [],
+  "capturas": ".impeccable/review/publico",
+  "avisos_e_consentimento": "Mocks somente no navegador; banco preservado"
+}

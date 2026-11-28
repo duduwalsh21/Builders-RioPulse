@@ -1,0 +1,35 @@
+{
+  "metodo": "historico de 07 e 14/11, GPS causal de 21/11; sem validações sintéticas na previsão",
+  "scores": [
+    {
+      "linha": "629",
+      "motor_percentual": 77.9,
+      "baseline_percentual": 45.2,
+      "relatorio": "Pedidos com resposta conhecida: 1158  (sem resposta conhecida, fora da conta: 735)\nRespondidos: 1158  |  em branco, contam como erro: 0\nErro mediano: 0.82 min | médio: 1.39 min | percentil 90: 3.15 min\n    até 5 min à frente:  94.4% de 431\n         de 5 a 10 min:  71.6% de 444\n        de 10 a 20 min:  62.5% de 283\nNOTA. Dentro de 2 minutos: 77.9%  (902 de 1158; meta da Prefeitura: 90%)\n"
+    },
+    {
+      "linha": "557",
+      "motor_percentual": 77.2,
+      "baseline_percentual": 38.3,
+      "relatorio": "Pedidos com resposta conhecida: 1061  (sem resposta conhecida, fora da conta: 704)\nRespondidos: 1061  |  em branco, contam como erro: 0\nErro mediano: 1.00 min | médio: 1.40 min | percentil 90: 2.95 min\n    até 5 min à frente:  96.8% de 309\n         de 5 a 10 min:  88.1% de 286\n        de 10 a 20 min:  57.5% de 466\nNOTA. Dentro de 2 minutos: 77.2%  (819 de 1061; meta da Prefeitura: 90%)\n"
+    },
+    {
+      "linha": "483",
+      "motor_percentual": 66,
+      "baseline_percentual": 26.1,
+      "relatorio": "Pedidos com resposta conhecida: 708  (sem resposta conhecida, fora da conta: 861)\nRespondidos: 708  |  em branco, contam como erro: 0\nErro mediano: 1.28 min | médio: 2.36 min | percentil 90: 6.68 min\n    até 5 min à frente:  94.1% de 204\n         de 5 a 10 min:  73.8% de 214\n        de 10 a 20 min:  40.3% de 290\nNOTA. Dentro de 2 minutos: 66.0%  (467 de 708; meta da Prefeitura: 90%)\n"
+    },
+    {
+      "linha": "867",
+      "motor_percentual": 89.6,
+      "baseline_percentual": 46.9,
+      "relatorio": "Pedidos com resposta conhecida: 806  (sem resposta conhecida, fora da conta: 605)\nRespondidos: 806  |  em branco, contam como erro: 0\nErro mediano: 0.58 min | médio: 1.00 min | percentil 90: 2.08 min\n    até 5 min à frente:  97.4% de 351\n         de 5 a 10 min:  90.2% de 297\n        de 10 a 20 min:  70.9% de 158\nNOTA. Dentro de 2 minutos: 89.6%  (722 de 806; meta da Prefeitura: 90%)\n"
+    },
+    {
+      "linha": "863",
+      "motor_percentual": 71.3,
+      "baseline_percentual": 42.6,
+      "relatorio": "Pedidos com resposta conhecida: 460  (sem resposta conhecida, fora da conta: 26)\nRespondidos: 460  |  em branco, contam como erro: 0\nErro mediano: 1.08 min | médio: 1.56 min | percentil 90: 3.93 min\n    até 5 min à frente:  96.8% de 157\n         de 5 a 10 min:  69.9% de 123\n        de 10 a 20 min:  50.0% de 180\nNOTA. Dentro de 2 minutos: 71.3%  (328 de 460; meta da Prefeitura: 90%)\n"
+    }
+  ]
+}

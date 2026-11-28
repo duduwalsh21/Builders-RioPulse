@@ -1,0 +1,58 @@
+{
+  "name": "rio-pulse",
+  "version": "0.1.0",
+  "private": true,
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "node --import tsx scripts/seed.ts",
+    "preprocess": "node --import tsx scripts/preprocess.ts",
+    "db:atualizar": "node --import tsx scripts/atualizar.ts",
+    "db:size": "node --import tsx scripts/medir-banco.ts",
+    "test": "node --import tsx lib/motor/engine.test.ts && node --import tsx lib/acesso.test.ts",
+    "avaliar": "node --import tsx scripts/avaliar.ts",
+    "typecheck": "tsc --noEmit",
+    "dados:preparar": "node --import tsx scripts/preparar-dados.ts",
+    "operador:configurar": "node --import tsx scripts/configurar-operador.ts",
+    "test:integracao": "node --import tsx scripts/verificar-integracao.ts --demo-local",
+    "format:check": "prettier --check \"app/**/*.{ts,tsx,css}\" \"lib/**/*.ts\" \"scripts/*.ts\"",
+    "test:ui": "node scripts/verificar-ui.mjs",
+    "test:publico": "node scripts/verificar-telas-publicas.mjs"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^4.0.128",
+    "@ai-sdk/groq": "^4.0.88",
+    "ai": "^7.0.184",
+    "drizzle-orm": "^0.45.4",
+    "leaflet": "^1.9.4",
+    "next": "16.4.6",
+    "postgres": "^3.4.9",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/leaflet": "^1.9.23",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "csv-parse": "^7.0.3",
+    "drizzle-kit": "^0.31.11",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "node-stream-zip": "^1.16.0",
+    "prettier": "^3.10.1",
+    "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
+    "typescript": "^5"
+  }
+}

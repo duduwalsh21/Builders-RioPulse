@@ -1,0 +1,10 @@
+{
+  "paradas": 7694,
+  "padroes_linha_sentido": 935,
+  "sequencias_compactas": 53124,
+  "stop_times_lidos": 1031419,
+  "stop_times_persistidos": 0,
+  "frequencias": 17164,
+  "bytes_json": 3800823,
+  "criterio": "Shape mais frequente por route_id/direction_id; viagem de menor trip_id nesse shape. Calendário e frequências de viagens desse shape. Caminhadas em linha reta, não navegação viária."
+}
