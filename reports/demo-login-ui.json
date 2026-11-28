@@ -1,0 +1,22 @@
+{
+  "ok": true,
+  "larguras": [
+    320,
+    390,
+    1440
+  ],
+  "chamadas_ia": 0,
+  "testes": [
+    "login inválido preserva entrada",
+    "login passageiro e prefeitura",
+    "passageiro não opera",
+    "troca de perfil",
+    "ativação idempotente de acidente",
+    "atrasos rotulados no celular e totem",
+    "rascunho preparado sem publicação",
+    "prévia do Ponto Vivo",
+    "totem público sem login",
+    "sem overflow e erros JS",
+    "tema escuro"
+  ]
+}

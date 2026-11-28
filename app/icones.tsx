@@ -13,6 +13,7 @@ const paths = {
   arrow: "M5 12h14m-6-6 6 6-6 6",
   close: "m6 6 12 12M6 18 18 6",
   clock: "M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM12 7v5l3 2",
+  bell: "M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4",
   card: "M3 5h18v14H3Zm0 5h18M7 15h4",
   expand: "M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6",
   target: "M19 12a7 7 0 1 1-14 0 7 7 0 0 1 14 0ZM12 2v4m0 12v4M2 12h4m12 0h4",

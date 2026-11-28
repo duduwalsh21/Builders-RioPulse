@@ -1,10 +1,17 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { Tema } from "./tema";
 import { Icon } from "./icones";
 import { hora } from "./ui";
+import ChatPassageiro from "./chat-passageiro";
 import CartaoDemo from "./cartao-demo";
+import PerfilDemo from "./perfil-demo";
+import PontosPassageiro from "./pontos-passageiro";
+import LembretesPassageiro, {
+  useAgendaPassageiro,
+} from "./lembretes-passageiro";
 import {
   AtualizacaoPonto,
   AvisoPublico,
@@ -14,9 +21,19 @@ import {
   usePonto,
 } from "./ponto-ui";
 
-export default function Passageiro({ stopId }: { stopId: string }) {
+export default function Passageiro({
+  stopId,
+  abrirLembretes = false,
+}: {
+  stopId: string;
+  abrirLembretes?: boolean;
+}) {
+  const router = useRouter();
+  const agenda = useAgendaPassageiro();
   const { data, error, retry } = usePonto(stopId);
-  const [tab, setTab] = useState<"chegadas" | "avisos" | "cartao">("chegadas");
+  const [tab, setTab] = useState<
+    "chegadas" | "avisos" | "cartao" | "trajeto" | "pontos" | "lembretes"
+  >(abrirLembretes ? "lembretes" : "chegadas");
   const [line, setLine] = useState("");
   const lines = [
     ...new Set([
@@ -48,6 +65,7 @@ export default function Passageiro({ stopId }: { stopId: string }) {
             : "Horário simulado"}
         </time>
       </div>
+      <PerfilDemo />
       <main className="rider-main">
         {error && <FalhaPonto error={error} retry={retry} />}
         {!data && !error && (
@@ -57,13 +75,32 @@ export default function Passageiro({ stopId }: { stopId: string }) {
         )}
         {data && (
           <>
-            <div className="rider-stop">
-              <h1>{data.ponto!.nome}</h1>
-              <p>
-                <Icon name="pin" size={15} />
-                Seu ponto nesta demonstração
-              </p>
-            </div>
+            {!!agenda.pendentes.length && tab !== "lembretes" && (
+              <button
+                className="reminder-inbox"
+                onClick={() => changeTab("lembretes")}
+              >
+                <Icon name="bell" />
+                <span>
+                  <strong>
+                    {agenda.pendentes.length === 1
+                      ? "Você tem um lembrete de ônibus"
+                      : `Você tem ${agenda.pendentes.length} lembretes de ônibus`}
+                  </strong>
+                  <small>Confira as chegadas das linhas que acompanha</small>
+                </span>
+                <Icon name="chevron" size={16} />
+              </button>
+            )}
+            {!["pontos", "lembretes"].includes(tab) && (
+              <div className="rider-stop">
+                <h1>{data.ponto!.nome}</h1>
+                <p>
+                  <Icon name="pin" size={15} />
+                  Seu ponto nesta demonstração
+                </p>
+              </div>
+            )}
             {tab === "chegadas" && (
               <>
                 <div className="rider-section-heading">
@@ -109,7 +146,11 @@ export default function Passageiro({ stopId }: { stopId: string }) {
                           Previsão às {hora(next.chegada_prevista).slice(0, 5)}
                         </span>
                       </div>
-                      <p>Estimativa pelo GPS. O tempo pode mudar.</p>
+                      <p>
+                        {next.atraso_simulado_min
+                          ? `Inclui +${next.atraso_simulado_min} min de atraso simulado. Dados mockados.`
+                          : "Estimativa pelo GPS. O tempo pode mudar."}
+                      </p>
                     </article>
                     {arrivals.length > 1 && (
                       <div className="rider-following">
@@ -124,6 +165,8 @@ export default function Passageiro({ stopId }: { stopId: string }) {
                               <strong>{p.destino}</strong>
                               <span>
                                 Às {hora(p.chegada_prevista).slice(0, 5)}
+                                {!!p.atraso_simulado_min &&
+                                  ` · +${p.atraso_simulado_min} min simulados`}
                               </span>
                             </div>
                             <strong>
@@ -196,13 +239,35 @@ export default function Passageiro({ stopId }: { stopId: string }) {
               </section>
             )}
             {tab === "cartao" && <CartaoDemo />}
+            {tab === "pontos" && (
+              <PontosPassageiro
+                stopId={stopId}
+                onSelect={(p) => {
+                  if (p.stop_id === stopId) changeTab("chegadas");
+                  else router.push(`/p/${encodeURIComponent(p.stop_id)}`);
+                }}
+              />
+            )}
+            <div hidden={tab !== "lembretes"}>
+              <LembretesPassageiro
+                stopId={stopId}
+                agora={data.relogio.agora}
+                agenda={agenda}
+              />
+            </div>
+            <div hidden={tab !== "trajeto"}>
+              <ChatPassageiro
+                key={`${stopId}-${data.relogio.rodada}`}
+                stopId={stopId}
+              />
+            </div>
             <footer className="rider-footer">
               <p>
                 GPS real em replay. Cartão e embarques são dados sintéticos, sem
                 integração com o Jaé.
               </p>
               <Link href={`/totem/${stopId}`}>
-                Ver painel do ponto
+                Ver Ponto Vivo
                 <Icon name="arrow" size={14} />
               </Link>
             </footer>
@@ -211,21 +276,45 @@ export default function Passageiro({ stopId }: { stopId: string }) {
       </main>
       <nav className="rider-nav" aria-label="Navegação do passageiro">
         <button
-          aria-current={tab === "chegadas" ? "page" : undefined}
+          aria-current={
+            tab === "chegadas" || tab === "avisos" ? "page" : undefined
+          }
           onClick={() => changeTab("chegadas")}
         >
           <Icon name="bus" />
           Meu ponto
-        </button>
-        <button
-          aria-current={tab === "avisos" ? "page" : undefined}
-          onClick={() => changeTab("avisos")}
-        >
-          <Icon name="alert" />
-          Avisos
           {data && data.avisos.length > 0 && (
             <span className="rider-unread">{data.avisos.length}</span>
           )}
+        </button>
+        <button
+          aria-current={tab === "pontos" ? "page" : undefined}
+          onClick={() => changeTab("pontos")}
+          aria-label="Estações/pontos"
+        >
+          <Icon name="pin" />
+          <span>
+            Estações/
+            <wbr />
+            pontos
+          </span>
+        </button>
+        <button
+          aria-current={tab === "lembretes" ? "page" : undefined}
+          onClick={() => changeTab("lembretes")}
+        >
+          <Icon name="bell" />
+          Lembretes
+          {!!agenda.pendentes.length && (
+            <span className="rider-unread">{agenda.pendentes.length}</span>
+          )}
+        </button>
+        <button
+          aria-current={tab === "trajeto" ? "page" : undefined}
+          onClick={() => changeTab("trajeto")}
+        >
+          <Icon name="route" />
+          Trajeto
         </button>
         <button
           aria-current={tab === "cartao" ? "page" : undefined}

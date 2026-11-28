@@ -7,14 +7,18 @@ import {
   useSyncExternalStore,
   type ReactNode,
 } from "react";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { api, hora, useDados } from "./ui";
 import { Icon } from "./icones";
 import type { estadoPublico } from "@/lib/motor/repository";
+import type { PerfilDemo } from "@/lib/demo/perfis";
 
 export type Dashboard = Awaited<ReturnType<typeof estadoPublico>> & {
   ia_configurada: boolean;
   demo_local: boolean;
+  login_demo_ativo: boolean;
+  perfil_demo: PerfilDemo | null;
+  operador_autorizado: boolean;
 };
 type Demo = {
   data: Dashboard | null;
@@ -34,6 +38,7 @@ function subscribe(callback: () => void) {
 }
 
 export function DemoProvider({ children }: { children: ReactNode }) {
+  const router = useRouter();
   const [version, setVersion] = useState(0),
     [token, setToken] = useState("");
   const [busy, setBusy] = useState(false),
@@ -60,7 +65,10 @@ export function DemoProvider({ children }: { children: ReactNode }) {
             : Math.max(0, wall - receivedAt) * clock.velocidade),
       )
     : 0;
-  const authorized = !!data?.demo_local || !!token;
+  const authorized =
+    data?.perfil_demo?.papel === "passageiro"
+      ? false
+      : !!data?.operador_autorizado || !!token;
   const refresh = () => setVersion((v) => v + 1);
   async function action(body: unknown) {
     if (!authorized) {
@@ -100,7 +108,8 @@ export function DemoProvider({ children }: { children: ReactNode }) {
         authorized,
         now,
         refresh,
-        access: () => setOptions(true),
+        access: () =>
+          data?.login_demo_ativo ? router.push("/login") : setOptions(true),
         action,
       }}
     >
@@ -244,7 +253,9 @@ export function DemoProvider({ children }: { children: ReactNode }) {
 }
 function SomenteOperacao({ children }: { children: ReactNode }) {
   const pathname = usePathname();
-  return pathname.startsWith("/p/") || pathname.startsWith("/totem/")
+  return pathname === "/login" ||
+    pathname.startsWith("/p/") ||
+    pathname.startsWith("/totem/")
     ? null
     : children;
 }

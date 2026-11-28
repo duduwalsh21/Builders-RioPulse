@@ -2,6 +2,7 @@ import { tool } from "ai";
 import { z } from "zod";
 import { preverChegadas } from "./previsao";
 import type { Context, EngineState, Evidence } from "./types";
+import { aplicarImpactos, type ImpactoDemo } from "@/lib/demo/cenarios";
 
 type EventRef = {
   id: number;
@@ -19,6 +20,7 @@ export function ferramentasDoEvento(
   event: EventRef,
   state: EngineState,
   context: Context,
+  impactos: ImpactoDemo[] = [],
 ) {
   const allowed = [
     ...new Set(
@@ -82,11 +84,14 @@ export function ferramentasDoEvento(
           disponivel_em: new Date(p.disponivel_em).toISOString(),
         })),
       proximas: event.stop_id
-        ? preverChegadas(
-            state,
-            event.stop_id,
-            context,
-            event.servico ?? undefined,
+        ? aplicarImpactos(
+            preverChegadas(
+              state,
+              event.stop_id,
+              context,
+              event.servico ?? undefined,
+            ),
+            impactos,
           ).slice(0, 4)
         : [],
       qualidade: Object.values(state.veiculos)

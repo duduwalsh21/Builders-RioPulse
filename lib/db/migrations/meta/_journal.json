@@ -36,6 +36,20 @@
       "when": 1795894967575,
       "tag": "0004_many_natasha_romanoff",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795896849580,
+      "tag": "0005_mighty_triathlon",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795898816199,
+      "tag": "0006_agenda_diaria",
+      "breakpoints": true
     }
   ]
 }

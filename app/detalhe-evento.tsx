@@ -4,6 +4,8 @@ import { api, hora, nomes, useDados } from "./ui";
 import type { estadoPublico } from "@/lib/motor/repository";
 import type { Evidence } from "@/lib/motor/types";
 import { AvisoPublico } from "./ponto-ui";
+import { evidenciaCenario } from "@/lib/demo/cenarios";
+import { Icon } from "./icones";
 type Estado = Awaited<ReturnType<typeof estadoPublico>> & {
   ia_configurada: boolean;
 };
@@ -60,18 +62,20 @@ export default function Detalhe({
     setBusy(true);
     setError("");
     try {
-      const result = await api<{ manual?: boolean; descartado?: boolean }>(
-        `/api/eventos/${id}/${path}`,
-        body,
-        token,
-      );
+      const result = await api<{
+        manual?: boolean;
+        descartado?: boolean;
+        pendente?: boolean;
+      }>(`/api/eventos/${id}/${path}`, body, token);
       setMessage(
         result.manual
           ? "IA indisponível. Continue a avaliação manual."
           : result.descartado
             ? "A rodada mudou. Atualize a lista."
             : path === "investigar"
-              ? "Investigação concluída. Confira o dossiê antes de decidir."
+              ? result.pendente
+                ? "Passo salvo. Continue a investigação para obter o dossiê."
+                : "Investigação concluída. Confira o dossiê antes de decidir."
               : "Decisão registrada.",
       );
       setVersion((v) => v + 1);
@@ -92,6 +96,7 @@ export default function Detalhe({
     ev = e.evidencia as Evidence,
     done = ["publicado", "rejeitado", "encerrado_sem_aviso"].includes(e.status),
     allowed = points ?? (e.stop_id ? [e.stop_id] : []);
+  const cenario = evidenciaCenario.safeParse(ev);
   return (
     <>
       <div className="section-title">
@@ -102,6 +107,14 @@ export default function Detalhe({
         Detectado às {hora(e.detectado_em)} · evidência até{" "}
         {hora(data.dossie.observado_ate)}
       </p>
+      <nav className="review-navigation" aria-label="Etapas da revisão">
+        <a href={`#investigacao-${id}`}>
+          <Icon name="search" size={18} /> Investigação com IA
+        </a>
+        <a href={`#decisao-${id}`}>
+          <Icon name="check" size={18} /> Decisão e publicação
+        </a>
+      </nav>
       <div className="evidence">
         <p>{ev.resumo}</p>
         <span className={`badge ${e.origem !== "real" ? "amber" : ""}`}>
@@ -111,20 +124,47 @@ export default function Detalhe({
         </span>
         {!!ev.ressalva && <p className="small muted">{String(ev.ressalva)}</p>}
       </div>
-      <h3>Passagens observadas</h3>
-      {data.dossie.passagens.length ? (
-        <ol className="passages">
-          {data.dossie.passagens.map((p, i) => (
-            <li key={`${p.veiculo}-${i}`}>
-              <time>{hora(p.instante)}</time>
-              <span>{p.veiculo}</span>
-              <small>recebido {hora(p.disponivel_em)}</small>
-            </li>
-          ))}
-        </ol>
-      ) : (
-        <p className="muted">Sem passagens suficientes neste recorte.</p>
+      {cenario.success && (
+        <div className="mock-event-details">
+          <h3>Ocorrência fictícia para testar a operação</h3>
+          <p>
+            Não é um acidente confirmado nem uma conclusão do GPS. Acréscimo de{" "}
+            {cenario.data.atraso_min} min nas chegadas afetadas até{" "}
+            {hora(cenario.data.fim_em)} do replay.
+          </p>
+          <button
+            onClick={() => {
+              setText(cenario.data.texto_aviso);
+              setPoints([cenario.data.stop_id]);
+            }}
+          >
+            Preparar aviso simulado
+          </button>
+          <p className="small muted">
+            Esse botão preenche o rascunho. Mantenha “Simulação:” no início do
+            texto e use Aprovar e publicar para exibi-lo ao passageiro.
+          </p>
+        </div>
       )}
+      <details className="passages-disclosure">
+        <summary>
+          Passagens observadas
+          <span>{data.dossie.passagens.length} registros</span>
+        </summary>
+        {data.dossie.passagens.length ? (
+          <ol className="passages">
+            {data.dossie.passagens.map((p, i) => (
+              <li key={`${p.veiculo}-${i}`}>
+                <time>{hora(p.instante)}</time>
+                <span>{p.veiculo}</span>
+                <small>recebido {hora(p.disponivel_em)}</small>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <p className="muted">Sem passagens suficientes neste recorte.</p>
+        )}
+      </details>
       <details>
         <summary>Ver evidência e qualidade dos dados</summary>
         <pre>
@@ -139,9 +179,15 @@ export default function Detalhe({
           )}
         </pre>
       </details>
-      <div className="subsection">
+      <section
+        className="review-stage investigation-stage"
+        id={`investigacao-${id}`}
+        aria-labelledby={`investigacao-titulo-${id}`}
+      >
         <div className="section-title">
-          <h3>Investigação</h3>
+          <h3 id={`investigacao-titulo-${id}`}>
+            <Icon name="search" size={21} /> Investigação com IA
+          </h3>
           <span className="muted small">
             {enabledIA ? "Groq / Gemini" : "Modo manual"}
           </span>
@@ -181,6 +227,15 @@ export default function Detalhe({
                 Usar sugestão no aviso
               </button>
             )}
+            {data.investigacao.status === "em_andamento" && (
+              <button
+                className="primary investigate-button"
+                disabled={busy || !authorized}
+                onClick={() => act("investigar", {})}
+              >
+                {busy ? "Consultando…" : "Continuar investigação"}
+              </button>
+            )}
             <details>
               <summary>Ferramentas consultadas</summary>
               <pre>{JSON.stringify(data.investigacao.passos, null, 2)}</pre>
@@ -194,6 +249,7 @@ export default function Detalhe({
                 : "A IA ainda não está configurada. Você pode analisar a evidência e registrar a decisão."}
             </p>
             <button
+              className="primary investigate-button"
               disabled={
                 busy ||
                 !authorized ||
@@ -213,9 +269,19 @@ export default function Detalhe({
             )}
           </>
         )}
-      </div>
-      <div className="subsection">
-        <h3>Decisão do operador</h3>
+      </section>
+      <section
+        className="review-stage decision-stage"
+        id={`decisao-${id}`}
+        aria-labelledby={`decisao-titulo-${id}`}
+      >
+        <h3 id={`decisao-titulo-${id}`}>
+          <Icon name="check" size={21} /> Decisão do operador
+        </h3>
+        <p className="muted decision-intro">
+          Confira o texto e os pontos de destino. O aviso só chega ao passageiro
+          após sua aprovação.
+        </p>
         {done ? (
           <div>
             <p className="feedback success">
@@ -233,16 +299,15 @@ export default function Detalhe({
           </div>
         ) : (
           <>
-            <label>
-              Texto do aviso
-              <textarea
-                rows={3}
-                maxLength={160}
-                value={text}
-                onChange={(e) => setText(e.target.value)}
-                placeholder="Descreva a situação e o que o passageiro pode fazer."
-              />
-            </label>
+            <label htmlFor={`texto-aviso-${id}`}>Texto do aviso</label>
+            <textarea
+              id={`texto-aviso-${id}`}
+              rows={3}
+              maxLength={160}
+              value={text}
+              onChange={(e) => setText(e.target.value)}
+              placeholder="Descreva a situação e o que o passageiro pode fazer."
+            />
             <p className="small muted counter">
               {text.length}/160 caracteres · válido por 10 minutos simulados
             </p>
@@ -288,7 +353,7 @@ export default function Detalhe({
             )}
             <div className="decisions">
               <button
-                className="primary"
+                className="primary approve-button"
                 disabled={
                   busy ||
                   !authorized ||
@@ -305,6 +370,7 @@ export default function Detalhe({
                   })
                 }
               >
+                <Icon name="check" size={18} />
                 Aprovar e publicar
               </button>
               <button
@@ -337,7 +403,7 @@ export default function Detalhe({
             </div>
           </>
         )}
-      </div>
+      </section>
       {(error || loadError) && (
         <p role="alert" className="feedback error">
           {error || loadError}

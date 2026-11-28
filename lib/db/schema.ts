@@ -31,6 +31,9 @@ export const eventoTipo = pgEnum("evento_tipo", [
   "desvio",
   "sem_gps_validacoes",
   "sem_tracado_validacoes",
+  "acidente_simulado",
+  "lentidao_simulada",
+  "pane_simulada",
 ]);
 export const eventoStatus = pgEnum("evento_status", [
   "novo",
@@ -412,22 +415,85 @@ export const consumoIa = pgTable("consumo_ia", {
 
 // Rede municipal compacta; nunca persiste stop_times completo.
 export const gtfsPonto = pgTable("gtfs_ponto", {
-  stop_id: text().primaryKey(), nome: text().notNull(), lat: real().notNull(), lon: real().notNull(),
+  stop_id: text().primaryKey(),
+  nome: text().notNull(),
+  lat: real().notNull(),
+  lon: real().notNull(),
 });
 export const gtfsPadrao = pgTable("gtfs_padrao", {
-  id: text().primaryKey(), dados: jsonb().$type<import("../transporte/types").Padrao>().notNull(),
+  id: text().primaryKey(),
+  dados: jsonb().$type<import("../transporte/types").Padrao>().notNull(),
 });
 export const gtfsCalendario = pgTable("gtfs_calendario", {
-  id: text().primaryKey(), dados: jsonb().$type<import("../transporte/types").Calendario>().notNull(),
+  id: text().primaryKey(),
+  dados: jsonb().$type<import("../transporte/types").Calendario>().notNull(),
 });
 export const geocache = pgTable("geocache", {
-  chave: text().primaryKey(), resultado: jsonb().$type<import("../transporte/types").Destino[]>().notNull(),
+  chave: text().primaryKey(),
+  resultado: jsonb().$type<import("../transporte/types").Destino[]>().notNull(),
   criado_em: instante().notNull().defaultNow(),
 });
 export const propostaLembrete = pgTable("proposta_lembrete", {
-  id: text().primaryKey(), usuario_id: integer().notNull().references(() => usuario.id),
-  rodada_id: text().notNull(), stop_id: text().notNull().references(() => gtfsPonto.stop_id),
-  servico: text().notNull(), antecedencia_min: integer().notNull(),
-  expira_em: instante().notNull(), confirmado_em: instante(),
-  lembrete_id: integer().references(() => lembrete.id, { onDelete: "set null" }),
+  id: text().primaryKey(),
+  usuario_id: integer()
+    .notNull()
+    .references(() => usuario.id),
+  rodada_id: text().notNull(),
+  stop_id: text()
+    .notNull()
+    .references(() => gtfsPonto.stop_id),
+  servico: text().notNull(),
+  antecedencia_min: integer().notNull(),
+  expira_em: instante().notNull(),
+  confirmado_em: instante(),
+  lembrete_id: integer().references(() => lembrete.id, {
+    onDelete: "set null",
+  }),
 });
+
+// Agenda diária do passageiro; separada dos lembretes avulsos propostos no chat.
+export const agendaLembrete = pgTable(
+  "agenda_lembrete",
+  {
+    id: id(),
+    usuario_id: integer()
+      .notNull()
+      .references(() => usuario.id, { onDelete: "cascade" }),
+    stop_id: text()
+      .notNull()
+      .references(() => gtfsPonto.stop_id),
+    linhas: jsonb().$type<string[]>().notNull(),
+    horario: text().notNull(),
+    ativo: boolean().notNull().default(true),
+    criado_em: instante().notNull().defaultNow(),
+  },
+  (t) => [index("agenda_usuario_idx").on(t.usuario_id)],
+).enableRLS();
+
+export const notificacaoLembrete = pgTable(
+  "notificacao_lembrete",
+  {
+    id: id(),
+    agenda_id: integer()
+      .notNull()
+      .references(() => agendaLembrete.id, { onDelete: "cascade" }),
+    rodada_id: text().notNull(),
+    dia_servico: text().notNull(),
+    servico: text().notNull(),
+    antecedencia_min: integer().notNull(),
+    referencia_id: text().notNull(),
+    chegada_prevista: instante().notNull(),
+    fonte: text().$type<"gps" | "frequencia_gtfs">().notNull(),
+    disparado_em: instante().notNull(),
+    lido_em: instante(),
+  },
+  (t) => [
+    unique("notificacao_etapa_unica").on(
+      t.agenda_id,
+      t.rodada_id,
+      t.dia_servico,
+      t.servico,
+      t.antecedencia_min,
+    ),
+  ],
+).enableRLS();

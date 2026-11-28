@@ -1,5 +1,27 @@
 # Rio Pulse + Ponto Vivo
 
+**Da inteligência da Prefeitura à informação no ponto de ônibus.**
+
+**Problema.** A Prefeitura sabe onde cada ônibus está, mas quem espera no ponto não sabe nada. No sábado 21/11/2026, o ponto Botafogo de Futebol e Regatas ficou 47 minutos sem um ônibus da linha 483 no sentido Penha, das 10h17 às 11h04. Doze minutos depois, chegaram três em menos de dois minutos.
+
+**Solução.** O Rio Pulse detecta o problema, um agente de IA investiga e propõe o aviso, um operador da Prefeitura aprova, e o aviso aparece no ponto e no celular. A IA nunca publica sozinha.
+
+**Resultado medido.** Na linha 483, a previsão acerta 66% das chegadas com erro de até 2 minutos. A linha de base oficial, nos mesmos pedidos, acerta 26%. Nas cinco linhas de exemplo, são 66% a 90% contra 26% a 47% ([detalhes](#resultados-medidos)).
+
+### Teste em 2 minutos
+
+**[link do deploy — PREENCHER]** · [vídeo de 1 minuto — PREENCHER]
+
+1. Entre como **Prefeitura — Marina** (`prefeitura@demo.local` / `demo123`).
+2. Clique em **Reiniciar demonstração** (↻), mantenha **GPS real** e confirme. Depois clique em **483 · Botafogo** para filtrar o caso.
+3. Clique em **Dar play** (30×: uma hora em dois minutos). Em cerca de 1min30, às 11h00 simuladas, o buraco da 483 entra na **Fila de ocorrências**. Abra-o assim que aparecer: o relógio pausa. Sem pausa, a ocorrência se resolve às 11h05, dez segundos reais depois, e a publicação fica bloqueada.
+4. Clique em **Investigar com IA**, ajuste o texto e clique em **Aprovar e publicar**.
+5. Clique em **Ver Ponto Vivo**: o aviso aparece no painel do ponto e no celular.
+
+O relógio da demonstração é um só para todos: se duas pessoas reiniciarem ao mesmo tempo, uma interfere na rodada da outra.
+
+---
+
 Demonstração de mobilidade do Rio: um motor acompanha GPS real, encontra sinais de irregularidade e reúne evidências. O operador investiga e decide se publica um aviso. O passageiro vê previsões e avisos aprovados no ponto ou no celular.
 
 **GPS real, embarques sintéticos. Não há integração com o Jaé.** Os embarques são hipóteses de demanda, não estimativa de lotação: faltam desembarques, ocupação inicial e capacidade dos veículos.
@@ -17,26 +39,58 @@ npm run dados:preparar -- ../builders-day-rio/mobilidade
 npm run db:migrate
 npm run db:seed
 npm run db:atualizar
+npm run preprocess:cidade
 npm run dev
 ```
 
 Origem: **SMTR, Prefeitura do Rio de Janeiro**. Os arquivos vêm do [repositório oficial da trilha](https://github.com/jucmaluco/builders-day-rio/tree/main/mobilidade). Clone-o em uma pasta irmã ou passe o caminho da pasta `mobilidade` para `dados:preparar`. O script copia GTFS, cinco exemplos e chegadas históricas de 07 e 14/11. Não carrega o GPS histórico bruto no banco.
 
-Abra [a operação](http://localhost:3000). Para a apresentação local, configure `DEMO_LOCAL=true` em `.env.local` e use `npm run dev`: os controles ficam disponíveis sem digitar senha. Esse modo só funciona fora de produção, com aplicação e banco em localhost, e rejeita comandos vindos de outra origem. Em ambientes protegidos, o acesso do apresentador fica em **Opções**, na faixa superior, e usa `OPERATOR_TOKEN`. A senha permanece apenas na memória da página.
+Abra [o login de demonstração](http://localhost:3000/login). Com `DEMO_LOGIN=true` e `OPERATOR_TOKEN` configurado no servidor, escolha um perfil (o formulário já preenche a conta):
+
+| Perfil | E-mail fictício | Senha | Destino |
+| --- | --- | --- | --- |
+| Passageiro — Eduardo | `eduardo@demo.local` | `demo123` | Celular em Botafogo |
+| Prefeitura — Marina | `prefeitura@demo.local` | `demo123` | Painel de operação |
+
+**Trocar perfil** encerra a sessão e volta ao login. As sessões duram oito horas reais e usam cookie assinado; o passageiro não pode alterar o relógio, investigar, ativar cenários ou publicar. São contas públicas de apresentação, não autenticação de pessoas reais. O Ponto Vivo permanece público, acessível pelo botão no login e por **Ver Ponto Vivo** na operação. A configuração já está habilitada no ambiente local.
+
+Com `DEMO_LOGIN=false`, permanece o acesso anterior: `DEMO_LOCAL=true` libera controles apenas em desenvolvimento com app e banco locais; em outros ambientes, use `OPERATOR_TOKEN` em **Opções**.
 
 A faixa acima da aplicação concentra play, pausa, horário, progresso e reinício. **Dar play** sempre inicia a 30×: uma hora de operação em dois minutos. O painel abaixo tem navegação lateral, indicadores calculados, fluxo de embarques explicitamente simulados, mapa interativo e fila de ocorrências. Abrir uma ocorrência pausa a reprodução para a revisão humana.
 
 O mapa usa Leaflet e [OpenStreetMap](https://www.openstreetmap.org/copyright), sem chave de mapa. O fundo cartográfico precisa de internet; posições e trajetos vêm do banco local. Mostramos somente posições já disponíveis na simulação, registradas nos últimos cinco minutos. Filtrar uma linha desenha seu trajeto; os marcadores mostram veículo, destino e horário da posição.
 
-- Operação: `/`.
+- Login fictício: `/login`.
+- Operação: `/` (perfil Prefeitura com o login ativo).
 - Ponto Vivo: `/totem/2020O00082C0`.
-- Passageiro e cartão fictício de Eduardo: `/p/2020O00082C0`.
+- Passageiro, trajetos e cartão fictício de Eduardo: `/p/2020O00082C0`.
+- Bancada dos agentes: `/teste-agentes`.
 
 No menu **Ponto Vivo** da operação, escolha um ponto e alterne entre **Painel do ponto** e **Celular**. A prévia incorpora as rotas públicas reais, com o mesmo relógio e os mesmos avisos aprovados. É possível copiar o link ou abrir a tela em outra aba. Ao redigir um aviso, o dossiê mostra uma prévia identificada como ainda não publicada.
 
-A tela do passageiro tem navegação **Meu ponto**, **Avisos** e **Meu cartão**, com próxima chegada em destaque e vínculo fictício revogável. Os controles do replay ficam na operação; celular e painel mostram a identificação da demonstração e o horário simulado. O vínculo continua limitado ao acesso de demonstração já existente; não há autenticação real de passageiro.
+A tela do passageiro tem navegação **Meu ponto**, **Estações/pontos**, **Lembretes**, **Trajeto** e **Meu cartão**, com próxima chegada em destaque e vínculo fictício revogável. Avisos oficiais ficam no acesso **Avisos do seu ponto**, em Meu ponto. O diretório permite buscar e trocar o ponto de embarque. Lembretes diários guardam ponto, linhas e horário no banco, com avisos de 30 e 15 minutos antes da chegada estimada, pausa, retomada e remoção. Funcionam com o app aberto, com notificações opcionais do navegador; nesta demonstração, seguem o relógio do replay. Veja [comportamento e validação dos lembretes](docs/LEMBRETES.md).
+
+O Ponto Vivo lista todas as chegadas estimadas dos próximos 20 minutos. Usa GPS do replay quando disponível e completa as outras linhas com frequências GTFS identificadas como aproximadas e sem GPS. Incidentes simulados mostram o atraso e ajustam as previsões. Os controles do replay ficam na operação; celular e painel mostram a identificação da demonstração e o horário simulado. O vínculo continua limitado ao acesso de demonstração já existente; não há autenticação real de passageiro.
 
 O seed cria Eduardo e o cartão fictício, inicialmente sem consentimento. O vínculo é ativado explicitamente pela interface e pode ser revogado; este perfil é compartilhado na demonstração, não um sistema real de autenticação de passageiros.
+
+## Incidentes mockados
+
+Na Prefeitura, abra **Cenários da demo**. Os três roteiros afetam a linha 483, sentido Penha, em Botafogo de Futebol e Regatas:
+
+| Cenário fictício | Acréscimo na previsão | Duração no relógio simulado |
+| --- | --- | --- |
+| Acidente no entorno | 12 minutos | 20 minutos |
+| Trânsito lento | 7 minutos | 15 minutos |
+| Ônibus com pane | 18 minutos, somente no veículo previsto mais próximo | 25 minutos |
+
+A duração termina antes se o replay chegar às 11h31. O efeito vale enquanto o cenário está ativo, somente para previsões disponíveis; não inventa um veículo quando não há previsão. Se vários cenários atingirem a mesma chegada, vale o maior atraso. Cada cenário pode ser ativado uma vez por rodada: repetir a requisição não duplica dados. **Encerrar cenário** retira o impacto e encerra seu aviso. **Reiniciar demo** permite repetir os três roteiros.
+
+Os eventos persistem com `origem=sintetica`, `mock=true`, rodada e horários. Esta camada não altera GPS, passagens, histórico nem avaliação oficial. Celular, Ponto Vivo, ferramentas dos agentes e lembretes usam a mesma previsão ajustada, identificada como simulada. O atraso é ilustrativo, não um modelo de tráfego ou confirmação de acidente real.
+
+Ativar abre a revisão e **não publica**. Use **Preparar aviso simulado**, revise o rascunho e então **Aprovar e publicar**. O texto deve começar com `Simulação:`; a API preserva essa identificação. Avisos duram até dez minutos simulados, limitados ao encerramento do cenário. Os cenários e o login não gastam chamadas de IA.
+
+Validação: `npm test`, `npm run test:login` e `npm run test:cenarios`. O último usa somente a base local, exige o replay pausado com previsões disponíveis e uma rodada sem cenários manuais; cria e remove suas fixtures. O teste de login deixa um acidente fictício ativo, sem publicar o aviso.
 
 ## Roteiro da demonstração
 
@@ -47,7 +101,7 @@ O seed cria Eduardo e o cartão fictício, inicialmente sem consentimento. O ví
 5. Retome até **11h19**, pause e confira o comboio de três veículos. A opção “Incluir resolvidas e decididas” mantém o histórico acessível.
 6. Reinicie no cenário **GPS com falhas sintéticas**. Entre 10h30 e 10h50, um veículo perde o GPS visível e outro perde o traçado. As validações sintéticas continuam a partir do fluxo de referência.
 
-Reiniciar apaga passagens, candidatos, investigações, decisões e avisos da rodada. Preserva GPS, GTFS, históricos, templates sintéticos, perfil/consentimento e orçamento diário da IA. O replay termina às 11h31, permitindo consumir o último lote de GPS. Sem visitantes não há cron: a próxima consulta processa o tempo transcorrido.
+Reiniciar apaga passagens, candidatos, investigações, decisões, avisos, conversas e lembretes avulsos da rodada. Preserva GPS, GTFS, históricos, templates sintéticos, perfil/consentimento, cadastros de lembretes diários e orçamento diário da IA. As notificações diárias exibidas ficam restritas à rodada atual. O replay termina às 11h31, permitindo consumir o último lote de GPS. Sem visitantes não há cron: a próxima consulta processa o tempo transcorrido.
 
 ## Custo zero e configuração da IA
 
@@ -67,13 +121,39 @@ LLM_FREE_TIER_CONFIRMED=true
 
 Os modelos ficam vazios por padrão porque disponibilidade e gratuidade mudam por modelo/conta. Consulte [limites da Groq](https://console.groq.com/docs/rate-limits) e [preços da API Gemini](https://ai.google.dev/gemini-api/docs/pricing). O código não consegue verificar o plano de cobrança de uma chave; `LLM_FREE_TIER_CONFIRMED` só deve ser ativado após essa conferência. Conta gratuita sem faturamento e limites da aplicação são necessários em conjunto.
 
-O modelo `openai/gpt-oss-20b` consta na [cota gratuita da Groq](https://console.groq.com/docs/rate-limits), consultada em 28/11/2026. Esse identificador se refere ao modelo aberto hospedado pela Groq; não chama a API da OpenAI. A aplicação usa esforço de raciocínio baixo nesse modelo.
+O modelo `openai/gpt-oss-120b`, usado na validação final, consta na [cota gratuita da Groq](https://console.groq.com/docs/rate-limits), consultada em 28/11/2026. Esse identificador se refere ao modelo aberto hospedado pela Groq; não chama a API da OpenAI. A aplicação usa esforço de raciocínio baixo nesse modelo.
 
-Proteções: até **12 investigações por dia UTC**, uma em andamento por vez e uma tentativa por provedor. A Groq recebe o dossiê consolidado em uma chamada, porque [saída estruturada não aceita ferramentas na mesma chamada](https://console.groq.com/docs/structured-outputs); o Gemini pode usar até três passos. Na configuração principal/reserva acima são até quatro chamadas por investigação, com 700 tokens de saída por passo (configuráveis; teto de 1.000 tokens). Sem retries automáticos; timeout de 22 segundos por provedor e 50 segundos total. Ocorrências do mesmo tipo e trajeto não consomem outra investigação em dez minutos simulados. Uma tentativa por evento; falha ou cota esgotada mantém a decisão manual.
+Proteções compartilhadas: **60 tentativas de IA e 100.000 tokens por dia UTC**, com reserva conservadora antes da rede; configuração permite reduzir esses limites. Saída configurada em 1.200 tokens (teto 1.600), sem retries automáticos, timeout de 11 segundos por provedor. Há até duas tentativas por decisão (principal e reserva). Sem chave, cota ou resposta válida, a evidência continua disponível. As cotas por minuto do provedor também se aplicam.
 
-Ferramentas trabalham sobre um snapshot causal, sem códigos de cartão, e incluem `resumir_evento` e `validacoes_recentes`. O resumo inicial já é fornecido para economizar rodadas. Ferramentas e consumo ficam registrados, sem persistir raciocínio privado do modelo. Respostas são validadas com Zod, inclusive pontos autorizados. A IA não possui ferramenta de publicação. Resultados de rodadas antigas são descartados; eventos resolvidos não podem publicar.
+O investigador usa uma fila com lease, cursor persistido e uma investigação por evento. `POST /api/investigacoes/proximo` retoma primeiro a investigação ativa; só então seleciona outro evento novo elegível. Cada POST faz uma decisão de IA e, se necessário, sua consulta ao motor. `GET` permite consultar o último andamento sem custo de IA. Até **12 investigações/dia**, **5 ferramentas/evento**, **5 decisões de IA/evento**, **6 tentativas externas/evento** contando reserva e falhas. O resumo inicial é executado em código e persistido antes da primeira chamada. Cada consulta posterior é salva imediatamente. Queda do processo permite retomada após expirar o lease; uma reserva de cursor feita antes da queda continua contando no limite. Falha/cota encerra como `incompleta` e encaminha para `aguardando_operador`; eventos já resolvidos mantêm seu estado encerrado.
 
-**Groq validada em uma investigação real com `openai/gpt-oss-20b`.** A resposta estruturada passou pela validação, recomendou não publicar e nenhum aviso foi criado. Consumo: 2.503 tokens de entrada e 166 de saída. Evidência em [ia.json](reports/ia.json). Isso valida uma execução, não a qualidade geral do modelo. Gemini permanece sem chave e não foi testado; indisponibilidade mantém a avaliação manual. A consulta à API confirma autenticação e disponibilidade do modelo, não o plano de faturamento da conta.
+As oito ferramentas são `resumir_evento`, `posicoes_linha`, `qualidade_gps`, `intervalo_tipico`, `prever_chegadas`, `pontos_a_frente`, `outras_linhas` e `embarques_viagem`. O modelo escolhe as consultas usando uma decisão JSON validada, e o servidor executa a função; isso evita misturar chamadas nativas de ferramenta com a saída estruturada da Groq. As saídas ficam congeladas no corte causal da investigação. Embarques têm origem sintética explícita, sem códigos de cartão; a viagem é inferida por veículo/shape/volta e pode estar parcialmente observada. Não são lotação nem comprovação independente do GPS.
+
+O dossiê final passa por Zod e validação dos pontos/alternativa: real, gravidade, confiança, resumo, evidências, recomendação, texto de até 160 caracteres, pontos, alternativa e reavaliação. Horários chegam ao modelo já convertidos para o Rio; a auditoria conserva UTC. O agente **não publica**. Seus textos e interpretações ainda exigem revisão humana — validação de formato não comprova a conclusão. A investigação de Botafogo está em [teste-investigador.json](reports/teste-investigador.json). Gemini permanece sem chave neste ambiente e não foi testado. A consulta à API confirma disponibilidade do modelo, não o faturamento da conta.
+
+## Assistente e rede da cidade
+
+`npm run preprocess:cidade` lê o GTFS localmente e grava 7.694 paradas, 935 padrões de linha/sentido e calendários/frequências. Seleciona o shape mais frequente por `route_id/direction_id`, desempata pelo ID e usa a viagem de menor ID desse shape. Dos 1.031.419 registros de stop_times, grava **zero registros brutos**; conserva 53.124 ocorrências de parada nas sequências compactas. Variantes de itinerário fora do padrão representativo não estão cobertas. Relatório: [gtfs-cidade.json](reports/gtfs-cidade.json).
+
+`POST /api/assistente` interpreta o destino, consulta funções determinísticas e escreve uma orientação curta. São normalmente **duas chamadas de IA por pergunta** (interpretação e texto), uma para esclarecimento/proposta de lembrete, zero para selecionar outra parada já oferecida. Até quatro tentativas externas por pergunta com reserva. Todos os cartões são produzidos pelo código. As duas perguntas de validação e seus cartões estão em [teste-assistente.json](reports/teste-assistente.json).
+
+O cálculo enumera todas as combinações diretas e com uma baldeação, dentro de 400 m de caminhada inicial, 300 m na troca e 600 m no destino. Para a mesma combinação de linhas/sentidos conserva o percurso de menor tempo programado mais caminhada; não elimina combinações por uma quantidade máxima. A tela revela mais opções progressivamente. Caminhadas usam distância geodésica e 75 m/min: não verificam calçadas, travessias ou barreiras. Frequências respeitam calendário, exceções, offsets por parada e horários acima de 24h. Serviço programado não confirma operação real nem garante uma conexão. Apenas 629, 557, 483, 867 e 863 usam previsão GPS do replay; as outras exibem intervalos programados. Avisos vêm exclusivamente de publicações humanas ativas na rodada.
+
+A busca tenta nomes das paradas primeiro. Nomes ambíguos mostram a parada de referência e permitem escolher outra. Só quando não há correspondência consulta Nominatim, por envio explícito da pessoa, com User-Agent identificado, cache de 30 dias e trava global de no máximo uma requisição por segundo. A busca se limita ao Rio. O endpoint pode ser trocado por `NOMINATIM_URL`, e a identificação por `NOMINATIM_USER_AGENT`. Atribuição OpenStreetMap aparece na tela. Não usar autocomplete nem geocodificação em lote; seguir a [política do serviço](https://operations.osmfoundation.org/policies/nominatim/).
+
+A conversa é gravada em `mensagem`, por usuário demonstrativo, ponto e rodada. O histórico de contexto é limitado às seis mensagens recentes; os metadados salvos não duplicam os milhares de cartões. O agente somente insere **proposta** de lembrete. O botão Confirmar chama `POST /api/lembretes`, validando usuário, rodada, expiração e idempotência sob trava. Linhas sem previsão GPS não prometem lembrete de chegada. O aviso aparece na tela aberta, consultado por `GET /api/lembretes`; não há push, SMS ou integração real de passageiro. O perfil Eduardo é compartilhado por todos que abrem esta demonstração.
+
+```bash
+npm run test:investigador # reinicia apenas o banco local; 10h35 sem evento, investiga após 11h00
+npm run test:assistente   # imprime respostas/cartões para Copacabana e Maracanã
+node --import tsx scripts/testar-fila.ts # retomada/concorrência com provedor simulado
+node --import tsx scripts/testar-servicos-agentes.ts # cache e confirmação de lembrete
+npm test
+npm run typecheck
+npm run lint
+```
+
+O buraco não existe às 10h35 segundo a regra atual. O script registra isso sem chamada de IA e avança até o disparo real às **11h00**; não cria evento artificial. Os testes de interface usam respostas reais já gravadas e fixtures explícitas de lembrete/falha, sem novas chamadas de IA. Em [agentes-ui.json](reports/agentes-ui.json), constam as verificações em 320, 390 e 1440 px.
 
 ## Arquitetura
 
@@ -134,9 +214,9 @@ Os **46%** divulgados pelos organizadores se referem ao caso principal, não à 
 
 No Botafogo, sentido Penha (`ca49`): passagens às **10:17:47** e **11:04:42**, intervalo de **46min55s**; candidato detectado às **11h00** com referência histórica de 20,5 min. Comboio com passagens às **11:16:35, 11:18:07 e 11:18:17**, visível ao detector às **11h19**. Nada disso é fixado como gatilho no código.
 
-Replay completo real: **4.912 passagens e 1.561 candidatos**, dos quais **1.456** atingem o limiar heurístico de IA. São sinais por ponto, muitos correlacionados ao longo do trajeto, não 1.456 incidentes independentes. No recorte Botafogo/483/Penha são **dois candidatos elegíveis**. Cenário sintético: 1.541 candidatos, 1.428 acima do limiar, incluindo uma ocorrência sem GPS e uma sem traçado. **Chamadas durante essa avaliação automática: zero.** A seleção é manual, deduplicada e limitada a 12 investigações/dia.
+Replay completo real: **4.912 passagens e 1.561 candidatos**, dos quais **1.456** atingem o limiar heurístico de IA. São sinais por ponto, muitos correlacionados ao longo do trajeto, não 1.456 incidentes independentes. No recorte Botafogo/483/Penha são **dois candidatos elegíveis**. Cenário sintético: 1.541 candidatos, 1.428 acima do limiar, incluindo uma ocorrência sem GPS e uma sem traçado. **Chamadas durante essa avaliação automática: zero.** A seleção ocorre pela fila ou por evento, é deduplicada e limitada a 12 investigações/dia.
 
-Relatórios: [previsão](reports/avaliacao.json), [replay e evidências](reports/replay.json), [integração](reports/integracao.json), [banco com índices](reports/banco.json). Os CSVs gerados estão em `reports/previsoes/`. O banco local, após carga e exercícios de replay/reset, usa aproximadamente **33,1 MiB**, cerca de **6,9% de 500 MB**; a medição exata atual está no relatório. Meça também o projeto Supabase após carregar: a infraestrutura do serviço pode acrescentar espaço. O tamanho físico varia com atualizações e autovacuum.
+Relatórios: [previsão](reports/avaliacao.json), [replay e evidências](reports/replay.json), [integração](reports/integracao.json), [banco com índices](reports/banco.json). Os CSVs gerados estão em `reports/previsoes/`. O banco local, após carga e exercícios de replay/reset, usa aproximadamente **34,53 MiB**, cerca de **7,24% de 500 MB**; a medição exata atual está no relatório. Meça também o projeto Supabase após carregar: a infraestrutura do serviço pode acrescentar espaço. O tamanho físico varia com atualizações e autovacuum.
 
 ```bash
 npm test

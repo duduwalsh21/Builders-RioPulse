@@ -6,6 +6,12 @@ import { avancar, novoEstado, FIM_REPLAY, PASSO_MS } from "./engine";
 import { INICIO_REPLAY } from "./tempo";
 import { preverChegadas } from "./previsao";
 import { resumoDashboard } from "./dashboard";
+import {
+  aplicarImpactos,
+  impactosAtivos,
+  REGRA_CENARIO,
+} from "@/lib/demo/cenarios";
+import { expirarCenarios } from "@/lib/demo/expirar";
 import type {
   Cenario,
   Context,
@@ -69,6 +75,7 @@ export async function tick() {
     if (!clock) throw new Error("RELOGIO_AUSENTE");
     const state = clock.estado ?? novoEstado(clock.rodada_id, clock.cenario);
     const until = Math.floor(horaSimulada(clock) / PASSO_MS) * PASSO_MS;
+    await expirarCenarios(tx, clock.rodada_id, until);
     if (until <= state.processado) return { clock, state, context };
     const available = sql`greatest(${s.registroGps.datetime} + interval '0.001 second', ${s.registroGps.minuto_utc} + interval '1 minute')`;
     const [records, validations, faults] = await Promise.all([
@@ -195,6 +202,15 @@ export async function controlarRelogio(
     const now = new Date(),
       current = horaSimulada(clock, now.getTime());
     if (action === "reiniciar") {
+      await tx
+        .delete(s.propostaLembrete)
+        .where(eq(s.propostaLembrete.rodada_id, clock.rodada_id));
+      await tx
+        .delete(s.lembrete)
+        .where(eq(s.lembrete.rodada_id, clock.rodada_id));
+      await tx
+        .delete(s.mensagem)
+        .where(eq(s.mensagem.rodada_id, clock.rodada_id));
       await tx.delete(s.evento).where(eq(s.evento.rodada_id, clock.rodada_id));
       await tx
         .delete(s.passagem)
@@ -254,11 +270,16 @@ export async function estadoPublico(stopId?: string) {
       .from(s.evento)
       .where(eq(s.evento.rodada_id, state.rodada))
       .orderBy(s.evento.detectado_em);
-    const arrivals = stopId ? preverChegadas(state, stopId, context) : [];
+    const impactos = impactosAtivos(events, state.processado, state.rodada);
+    const arrivals = aplicarImpactos(
+      stopId ? preverChegadas(state, stopId, context, undefined, Infinity) : [],
+      impactos,
+    );
     const notices = stopId
       ? await tx
           .select({
             id: s.aviso.id,
+            evento_id: s.aviso.evento_id,
             texto: s.aviso.texto,
             servico: s.aviso.servico,
             valido_ate: s.aviso.valido_ate,
@@ -280,6 +301,16 @@ export async function estadoPublico(stopId?: string) {
     const demand: Record<string, number> = {};
     for (const v of state.validacoes)
       demand[v.id_veiculo] = (demand[v.id_veiculo] ?? 0) + 1;
+    const pontoConsultado = stopId
+      ? (context.stops[stopId] ??
+        (
+          await tx
+            .select()
+            .from(s.gtfsPonto)
+            .where(eq(s.gtfsPonto.stop_id, stopId))
+        )[0] ??
+        null)
+      : null;
     return {
       ...resumoDashboard(state, context, events),
       relogio: {
@@ -304,10 +335,12 @@ export async function estadoPublico(stopId?: string) {
         .filter((e) => !stopId || e.stop_id === stopId)
         .reverse()
         .slice(0, 300),
+      cenarios_demo: events.filter((e) => e.regra === REGRA_CENARIO),
+      impactos_demo: impactos.filter((i) => !stopId || i.stop_id === stopId),
       pontos: Object.values(context.stops).sort((a, b) =>
         a.nome.localeCompare(b.nome),
       ),
-      ponto: stopId ? (context.stops[stopId] ?? null) : null,
+      ponto: pontoConsultado,
       chegadas: arrivals.map((p) => ({
         ...p,
         embarques_simulados_15min: demand[p.id_veiculo] ?? 0,
@@ -342,11 +375,21 @@ export async function snapshotEvento(id: number) {
       .select()
       .from(s.investigacao)
       .where(eq(s.investigacao.evento_id, id));
+    const mocks = await tx
+      .select()
+      .from(s.evento)
+      .where(
+        and(
+          eq(s.evento.rodada_id, clock.rodada_id),
+          eq(s.evento.regra, REGRA_CENARIO),
+        ),
+      );
     return {
       event,
       investigation,
       state: structuredClone(state) as EngineState,
       context,
+      impactos: impactosAtivos(mocks, state.processado, state.rodada),
     };
   });
 }

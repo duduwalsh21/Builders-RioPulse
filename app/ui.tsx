@@ -61,6 +61,9 @@ export function useDados<T>(url: string, version = 0, intervalo = 4000) {
   return { data, error, receivedAt };
 }
 export const nomes: Record<string, string> = {
+  acidente_simulado: "Acidente no entorno · simulado",
+  lentidao_simulada: "Trânsito lento · simulado",
+  pane_simulada: "Ônibus com pane · simulado",
   buraco: "Intervalo sem passagens",
   comboio: "Ônibus em comboio",
   desvio: "Possível desvio",

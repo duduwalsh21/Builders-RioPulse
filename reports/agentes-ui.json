@@ -1,0 +1,20 @@
+{
+  "ok": true,
+  "larguras": [
+    320,
+    390,
+    1440
+  ],
+  "testes": [
+    "resultados e paginação",
+    "investigação com dossiê",
+    "chat no celular",
+    "proposta não cria lembrete",
+    "confirmação explícita",
+    "mensagem preservada em falha",
+    "conversa, rascunho e confirmação preservados ao trocar aba",
+    "sem overflow",
+    "temas claro e escuro"
+  ],
+  "origem": "Respostas reais dos scripts reproduzidas no navegador; proposta e falha são fixtures explícitas, sem IA adicional."
+}

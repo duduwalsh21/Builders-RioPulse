@@ -2,6 +2,7 @@ import { and, eq } from "drizzle-orm";
 import { db, schema as s } from "@/lib/db";
 import { HttpError } from "./http";
 import { tick } from "./motor/repository";
+import { evidenciaCenario } from "./demo/cenarios";
 
 export async function decidir(
   id: number,
@@ -33,6 +34,15 @@ export async function decidir(
       .where(eq(s.decisao.evento_id, id));
     if (previous)
       throw new HttpError(409, "Este evento já recebeu uma decisão.");
+    if (
+      input.publicar &&
+      evidenciaCenario.safeParse(event.evidencia).success &&
+      !input.texto.startsWith("Simulação:")
+    )
+      throw new HttpError(
+        400,
+        "O aviso deste cenário deve começar com Simulação: para identificar os dados fictícios.",
+      );
     if (input.publicar && event.resolvido_em)
       throw new HttpError(
         409,

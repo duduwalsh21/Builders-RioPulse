@@ -1,9 +1,9 @@
 {
-  "medido_em": "2026-11-28T18:34:34.736Z",
-  "bytes": 34683927,
-  "mib": 33.08,
+  "medido_em": "2026-11-28T20:23:16.855Z",
+  "bytes": 36207639,
+  "mib": 34.53,
   "limite_free_mb": 500,
-  "percentual_limite": 6.94,
+  "percentual_limite": 7.24,
   "inclui_indices": true,
   "tabelas": [
     {
@@ -16,23 +16,39 @@
     },
     {
       "tabela": "passagem",
-      "bytes": 4882432
+      "bytes": 4620288
     },
     {
       "tabela": "evento",
-      "bytes": 3776512
+      "bytes": 2981888
     },
     {
-      "tabela": "relogio",
-      "bytes": 1515520
+      "tabela": "gtfs_padrao",
+      "bytes": 1261568
+    },
+    {
+      "tabela": "gtfs_ponto",
+      "bytes": 1040384
     },
     {
       "tabela": "tempo_trecho",
       "bytes": 819200
     },
     {
+      "tabela": "relogio",
+      "bytes": 811008
+    },
+    {
       "tabela": "intervalo_tipico",
       "bytes": 671744
+    },
+    {
+      "tabela": "mensagem",
+      "bytes": 499712
+    },
+    {
+      "tabela": "investigacao",
+      "bytes": 253952
     },
     {
       "tabela": "ponto_trajeto",
@@ -47,11 +63,11 @@
       "bytes": 131072
     },
     {
-      "tabela": "aviso_ponto",
-      "bytes": 49152
+      "tabela": "consumo_ia",
+      "bytes": 65536
     },
     {
-      "tabela": "decisao",
+      "tabela": "aviso_ponto",
       "bytes": 49152
     },
     {
@@ -59,7 +75,11 @@
       "bytes": 49152
     },
     {
-      "tabela": "__drizzle_migrations",
+      "tabela": "decisao",
+      "bytes": 49152
+    },
+    {
+      "tabela": "lembrete",
       "bytes": 32768
     },
     {
@@ -79,24 +99,24 @@
       "bytes": 32768
     },
     {
+      "tabela": "geocache",
+      "bytes": 32768
+    },
+    {
+      "tabela": "gtfs_calendario",
+      "bytes": 32768
+    },
+    {
+      "tabela": "proposta_lembrete",
+      "bytes": 32768
+    },
+    {
       "tabela": "veiculo",
       "bytes": 32768
     },
     {
-      "tabela": "investigacao",
-      "bytes": 24576
-    },
-    {
-      "tabela": "mensagem",
-      "bytes": 16384
-    },
-    {
-      "tabela": "consumo_ia",
-      "bytes": 16384
-    },
-    {
-      "tabela": "lembrete",
-      "bytes": 16384
+      "tabela": "__drizzle_migrations",
+      "bytes": 32768
     }
   ]
 }

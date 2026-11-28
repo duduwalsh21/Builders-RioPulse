@@ -3,6 +3,8 @@ import "./globals.css";
 import "leaflet/dist/leaflet.css";
 import "./dashboard.css";
 import "./ponto.css";
+import "./lembretes.css";
+import "./demo-acesso.css";
 import { DemoProvider } from "./demo";
 export const metadata: Metadata = {
   title: "Rio Pulse · Operação e Ponto Vivo",

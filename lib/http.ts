@@ -2,6 +2,7 @@ import { timingSafeEqual } from "node:crypto";
 import { ZodError } from "zod";
 import { unstable_rethrow } from "next/navigation";
 import { demonstracaoLocal } from "./acesso";
+import { loginDemoAtivo, sessaoDoRequest } from "./demo/sessao";
 
 export class HttpError extends Error {
   constructor(
@@ -12,7 +13,16 @@ export class HttpError extends Error {
   }
 }
 export function operador(request: Request) {
-  if (demonstracaoLocal(request)) return;
+  const perfil = sessaoDoRequest(request);
+  if (perfil) {
+    mesmaOrigem(request);
+    if (perfil.papel === "prefeitura") return;
+    throw new HttpError(
+      403,
+      "Entre com o perfil Prefeitura para alterar a operação.",
+    );
+  }
+  if (!loginDemoAtivo() && demonstracaoLocal(request)) return;
   const expected = process.env.OPERATOR_TOKEN;
   if (!expected)
     throw new HttpError(
@@ -25,6 +35,13 @@ export function operador(request: Request) {
     b = Buffer.from(expected);
   if (a.length !== b.length || !timingSafeEqual(a, b))
     throw new HttpError(401, "Senha da operação inválida.");
+}
+export function passageiroDemo(request: Request) {
+  if (sessaoDoRequest(request)) {
+    mesmaOrigem(request);
+    return;
+  }
+  operador(request);
 }
 export function json(data: unknown, status = 200) {
   return Response.json(data, {
@@ -74,4 +91,14 @@ export async function tratar(fn: () => Promise<unknown>) {
       503,
     );
   }
+}
+
+export function mesmaOrigem(request: Request) {
+  const origin = request.headers.get("origin"),
+    host = request.headers.get("host");
+  if (
+    (origin && new URL(origin).host !== host) ||
+    request.headers.get("sec-fetch-site") === "cross-site"
+  )
+    throw new HttpError(403, "Envie a mensagem pela tela do Ponto Vivo.");
 }

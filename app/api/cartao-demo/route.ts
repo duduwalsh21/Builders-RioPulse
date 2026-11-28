@@ -1,7 +1,7 @@
 import { eq } from "drizzle-orm";
 import { z } from "zod";
 import { db, schema as s } from "@/lib/db";
-import { tratar, operador } from "@/lib/http";
+import { tratar, passageiroDemo } from "@/lib/http";
 import { tick } from "@/lib/motor/repository";
 import { CARTAO_EDUARDO } from "@/lib/motor/sintetico";
 export async function GET(request: Request) {
@@ -35,7 +35,7 @@ export async function GET(request: Request) {
 }
 export async function POST(request: Request) {
   return tratar(async () => {
-    operador(request);
+    passageiroDemo(request);
     const { consentir } = z
       .object({ consentir: z.boolean() })
       .parse(await request.json());

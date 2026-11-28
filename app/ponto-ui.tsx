@@ -1,13 +1,14 @@
 "use client";
 import { useState } from "react";
 import type { estadoPublico } from "@/lib/motor/repository";
+import type { PainelPonto } from "@/lib/transporte/painel-ponto";
 import { hora, useDados } from "./ui";
 import { Icon } from "./icones";
 
 export type DadosPonto = Pick<
   Awaited<ReturnType<typeof estadoPublico>>,
   "relogio" | "ponto" | "chegadas" | "avisos" | "sintetico"
->;
+> & { painel?: PainelPonto };
 export function usePonto(stopId: string) {
   const [version, setVersion] = useState(0);
   const result = useDados<DadosPonto>(

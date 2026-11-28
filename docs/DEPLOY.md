@@ -65,6 +65,16 @@ Configure **Preview com outro banco e outro `OPERATOR_TOKEN`**, aplicando as mes
 
 Após alterar variáveis na Vercel, faça um novo deploy para que entrem em vigor.
 
+### Build falhou com `DATABASE_URL não definida`
+
+Esse erro durante `Collecting page data` significa que o build não recebeu a variável de conexão. O Next importa as rotas de API nessa etapa, e o cliente PostgreSQL verifica sua configuração. Os avisos de dependências do `npm ci` não são a causa desse erro.
+
+No projeto **Builders-RioPulse**, abra **Settings → Environment Variables** e adicione `DATABASE_URL` em **Production**, usando o valor salvo em `.env.supabase.local` (pooler remoto na porta 6543). Cole somente o valor, sem `DATABASE_URL=`. Confira também `OPERATOR_TOKEN` do mesmo arquivo e `DEMO_LOCAL=false`. Salve e execute **Redeploy**. Uma variável cadastrada somente em Development ou Preview não atende ao deploy de produção.
+
+O `.env.local` deste projeto usa o banco local. Os arquivos `.env*` são excluídos do Git e do envio à Vercel; a configuração precisa ser cadastrada no painel, não enviada no repositório. A URL fictícia do modelo de GitHub Actions serve apenas à compilação e não substitui o banco remoto.
+
+Referência: [gerenciar variáveis e aplicar mudanças em um novo deploy](https://vercel.com/docs/environment-variables/managing-environment-variables).
+
 ## 4. Conferir o primeiro deploy
 
 1. Abra `/` e confira o carregamento dos dados.

@@ -6,7 +6,7 @@ import { databaseConnection } from "./connection";
 const url = process.env.DATABASE_URL;
 if (!url)
   throw new Error(
-    "DATABASE_URL não definida. Copie .env.example para .env.local.",
+    "DATABASE_URL não definida. Na Vercel, configure a conexão remota em Environment Variables no ambiente do deploy e faça um novo deploy. Localmente, preencha .env.local.",
   );
 
 // prepare: false porque o pooler de transação do Supabase não aceita prepared statements.

@@ -6,7 +6,8 @@ import { api, hora, useDados } from "./ui";
 import { Icon } from "./icones";
 
 export default function CartaoDemo() {
-  const { token, authorized } = useDemo();
+  const { token, authorized: operadorAutorizado, data: demo } = useDemo();
+  const authorized = operadorAutorizado || !!demo?.perfil_demo;
   const [version, setVersion] = useState(0),
     [checked, setChecked] = useState(false),
     [busy, setBusy] = useState(false),
@@ -106,8 +107,8 @@ export default function CartaoDemo() {
           )}
           {!authorized && (
             <p className="small muted">
-              O vínculo requer acesso do apresentador.{" "}
-              <Link href="/">Entrar na operação</Link>.
+              Entre com o perfil de demonstração para vincular o cartão.{" "}
+              <Link href="/login">Entrar</Link>.
             </p>
           )}
         </div>

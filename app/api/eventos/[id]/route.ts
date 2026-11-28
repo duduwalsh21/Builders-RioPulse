@@ -13,10 +13,12 @@ export async function GET(
         .positive()
         .parse((await params).id),
       s = await snapshotEvento(id);
-    const kit = ferramentasDoEvento(s.event, s.state, s.context);
+    const kit = ferramentasDoEvento(s.event, s.state, s.context,s.impactos);
     return {
       evento: s.event,
-      investigacao: s.investigation ?? null,
+      investigacao: s.investigation
+        ? { ...s.investigation, contexto: undefined }
+        : null,
       dossie: kit.resumirEvento(),
       pontos: kit.pontosPermitidos
         .map((p) => s.context.stops[p])

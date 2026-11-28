@@ -8,14 +8,24 @@ import { useDemo, type Dashboard } from "./demo";
 import Mapa from "./mapa";
 import Detalhe from "./detalhe-evento";
 import PreviaPublica from "./previa-publica";
+import CenariosDemo from "./cenarios-demo";
+import PerfilDemo from "./perfil-demo";
 
 const BOTAFOGO = "2020O00082C0";
 type Section =
-  "overview" | "map" | "events" | "lines" | "vehicles" | "stops" | "public";
+  | "overview"
+  | "map"
+  | "events"
+  | "lines"
+  | "vehicles"
+  | "stops"
+  | "public"
+  | "scenarios";
 const navigation: { id: Section; name: string; icon: IconName }[] = [
   { id: "overview", name: "Visão geral", icon: "grid" },
   { id: "map", name: "Mapa operacional", icon: "map" },
   { id: "events", name: "Ocorrências", icon: "alert" },
+  { id: "scenarios", name: "Cenários da demo", icon: "play" },
   { id: "lines", name: "Linhas", icon: "route" },
   { id: "vehicles", name: "Veículos", icon: "bus" },
   { id: "stops", name: "Pontos", icon: "pin" },
@@ -147,6 +157,13 @@ export default function Operacao() {
           <div className="topbar-actions">
             <Tema />
             <button
+              className="point-view-shortcut"
+              onClick={() => setSection("public")}
+            >
+              <Icon name="screen" size={17} />
+              Ver Ponto Vivo
+            </button>
+            <button
               className="primary publish-shortcut"
               onClick={() => {
                 if (events[0]) void openEvent(events[0].id);
@@ -159,12 +176,16 @@ export default function Operacao() {
               <Icon name="alert" size={16} />
               Revisar avisos
             </button>
-            <span className="operator-avatar" title="Operador da apresentação">
-              EW
+            <span
+              className="operator-avatar"
+              title={data?.perfil_demo?.nome ?? "Operador da apresentação"}
+            >
+              {data?.perfil_demo?.nome.slice(0, 2).toUpperCase() ?? "OP"}
             </span>
           </div>
         </header>
         <main className="dashboard-content">
+          <PerfilDemo />
           <div className="dashboard-heading">
             <div>
               <h1>{title}</h1>
@@ -187,6 +208,22 @@ export default function Operacao() {
           )}
           {data && (
             <>
+              {section === "scenarios" && <CenariosDemo onEvento={openEvent} />}
+              {section === "overview" && (
+                <div className="scenario-entry">
+                  <div>
+                    <strong>Acidente, trânsito ou pane?</strong>
+                    <p>
+                      Experimente um atraso com dados mockados e revise o aviso
+                      antes de publicar.
+                    </p>
+                  </div>
+                  <button onClick={() => setSection("scenarios")}>
+                    <Icon name="play" size={16} />
+                    Abrir cenários da demo
+                  </button>
+                </div>
+              )}
               {section === "public" && (
                 <PreviaPublica
                   stopId={publicStop}

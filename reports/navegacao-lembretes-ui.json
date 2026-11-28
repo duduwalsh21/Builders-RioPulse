@@ -1,0 +1,25 @@
+{
+  "ok": true,
+  "checks": [
+    "API valida horário, atendimento da linha ao ponto e origem da requisição",
+    "Cadastro real persiste no banco, deduplica reenvio e permite pausar e retomar",
+    "Navegação tem cinco entradas; busca, vazio e troca efetiva do ponto funcionam",
+    "Lembrete aparece fora da aba, abre o histórico e pode ser lido; notificação usa permissão explícita; erro preserva formulário",
+    "Passagens iniciam recolhidas; investigar, usar sugestão e aprovar são ações separadas; nenhuma publicação ou IA reais no teste"
+  ],
+  "captures": [
+    "lembretes-390",
+    "lembretes-320",
+    "lembretes-1440",
+    "lembretes-dark-390",
+    "pontos-390",
+    "pontos-320",
+    "aviso-390",
+    "erro-390",
+    "prefeitura-1440",
+    "prefeitura-390",
+    "decisao-390"
+  ],
+  "errors": [],
+  "banco": "Cadastro temporário real, removido ao final. Avisos e decisões de UI são fixtures."
+}

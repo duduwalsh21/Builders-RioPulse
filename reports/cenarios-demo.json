@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "horario": 1795269600000,
+  "testes": [
+    "3 cenários com ativação concorrente idempotente",
+    "nenhuma publicação automática",
+    "GPS e embarques preservados",
+    "atraso calculado por veículo",
+    "aviso fictício não pode esconder simulação",
+    "decisão humana de teste",
+    "expiração de cenários e avisos",
+    "encerramento remove impacto"
+  ],
+  "chamadas_ia": 0
+}

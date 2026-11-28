@@ -159,3 +159,15 @@ de Eduardo é fictício; o consentimento é explícito e revogável.
   `ON CONFLICT DO NOTHING`.
 - `registro_gps` guarda também os registros ruins (relógio errado, reenvio, mesmo veículo e
   `datetime` repetidos). O motor filtra; a ferramenta `qualidade_veiculo` precisa deles.
+
+## Cenários e login fictícios (pedido atual)
+
+- Login de demonstração com perfis Passageiro e Prefeitura, credenciais públicas fictícias,
+  sessão assinada e distinção de permissões. Ativação explícita por DEMO_LOGIN=true.
+  Não apresentar este fluxo como autenticação real. Totem continua público.
+- Acidente no entorno, trânsito lento e pane são roteiros sintéticos ativados na operação.
+  Evidências registram origem, rodada, ocorrido_em e disponivel_em; não são detecções GPS.
+- O impacto é uma camada explícita de atraso simulado nas previsões exibidas, sem alterar
+  GPS, histórico, passagens ou métricas oficiais do motor. Não fabricar confirmação de acidente.
+- Se mais de um cenário afetar a mesma chegada, aplicar apenas o maior atraso (não somar).
+  Ativação repetida é idempotente; encerrar ou reiniciar remove o impacto. Nunca publicar sozinho.

@@ -76,6 +76,7 @@ export function preverChegadas(
   stop: string,
   c: Context,
   servico?: string,
+  limite = 8,
 ): Prediction[] {
   return Object.values(state.veiculos)
     .flatMap((v) => {
@@ -84,5 +85,5 @@ export function preverChegadas(
       return p ? [p] : [];
     })
     .sort((a, b) => a.chegada_prevista - b.chegada_prevista)
-    .slice(0, 8);
+    .slice(0, limite);
 }

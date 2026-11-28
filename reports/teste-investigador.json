@@ -1,0 +1,166 @@
+{
+  "as_10h35": {
+    "eventos": 0,
+    "chamadas_ia": 0
+  },
+  "disparo_real": "2026-11-21T14:00:00.000Z",
+  "evento": 108954,
+  "status": "concluida",
+  "passos": [
+    {
+      "as_of": "2026-11-21T14:00:00.000Z",
+      "resumo": "{\"evento\":{\"id\":108954,\"tipo\":\"buraco\",\"linha\":\"483\",\"origem\":\"real\",\"confianca_regra\":0.82,\"evidencia\":{\"origem\":\"real\",\"resumo\":\"Sem passagem observada há 42.2 min; referência histórica 20.5 min.\",\"amostras\":7,\"fallback\":true,\"limiar_s\":2460,\"ressalva\":\"Ausência de passagem observada não comprova ausência de atendimento.\",\"mediana_s\":1230,\"intervalo_s\":2533,\"observado_ate\":1795269600000,\"ultima_passagem\":1795267067000,\"veiculos_recentes\":6,\"veiculos_conhecidos\":6}},\"observado_ate\":\"2026-11-21T14:00:00.000Z\",\"rodada\":\"14453ab4-3352-4308-aa28-00810fb7a3bb\",\"ponto\":{\"stop_id\":\"2020O00082C0\",\"nome\":\"Botafogo de Futebol e Regatas\",\"lat\":-22.948099,\"lon\":-43.181159},\"passagens\":[{\"veiculo\":\"B31080\",\"instante\":\"2026-11-21T13:00:21.000Z\",\"disponivel_em\":\"2026-11-21T13:01:00.000Z\"},{\"veiculo\":\"B31003\",\"instante\":\"2026-11-21T13:02:45.000Z\",\"disponivel_em\":\"2026-11-21T13:03:00.000Z\"},{\"veiculo\":\"",
+      "rodada": "14453ab4-3352-4308-aa28-00810fb7a3bb",
+      "entrada": {
+        "ponto": null,
+        "veiculo": null
+      },
+      "horario": "2026-11-28T20:09:56.580Z",
+      "resultado": {
+        "ponto": {
+          "lat": -22.948099,
+          "lon": -43.181159,
+          "nome": "Botafogo de Futebol e Regatas",
+          "stop_id": "2020O00082C0"
+        },
+        "evento": {
+          "id": 108954,
+          "tipo": "buraco",
+          "linha": "483",
+          "origem": "real",
+          "evidencia": {
+            "origem": "real",
+            "resumo": "Sem passagem observada há 42.2 min; referência histórica 20.5 min.",
+            "amostras": 7,
+            "fallback": true,
+            "limiar_s": 2460,
+            "ressalva": "Ausência de passagem observada não comprova ausência de atendimento.",
+            "mediana_s": 1230,
+            "intervalo_s": 2533,
+            "observado_ate": 1795269600000,
+            "ultima_passagem": 1795267067000,
+            "veiculos_recentes": 6,
+            "veiculos_conhecidos": 6
+          },
+          "confianca_regra": 0.82
+        },
+        "rodada": "14453ab4-3352-4308-aa28-00810fb7a3bb",
+        "limites": "Ausência de passagem não prova ausência de atendimento. Confiança da regra é heurística, não probabilidade calibrada. Toda publicação depende do operador.",
+        "proximas": [
+          {
+            "metodo": "historico_com_fallback",
+            "destino": "Penha",
+            "servico": "483",
+            "stop_id": "2020O00082C0",
+            "amostras": 3,
+            "feita_em": 1795269600000,
+            "shape_id": "ca49",
+            "id_veiculo": "B31040",
+            "chegada_prevista": 1795269694000
+          },
+          {
+            "metodo": "historico_com_fallback",
+            "destino": "Penha",
+            "servico": "483",
+            "stop_id": "2020O00082C0",
+            "amostras": 3,
+            "feita_em": 1795269600000,
+            "shape_id": "ca49",
+            "id_veiculo": "B31048",
+            "chegada_prevista": 1795269703000
+          },
+          {
+            "metodo": "historico_com_fallback",
+            "destino": "Penha",
+            "servico": "483",
+            "stop_id": "2020O00082C0",
+            "amostras": 1,
+            "feita_em": 1795269600000,
+            "shape_id": "ca49",
+            "id_veiculo": "B31030",
+            "chegada_prevista": 1795270253000
+          },
+          {
+            "metodo": "historico_com_fallback",
+            "destino": "Penha",
+            "servico": "483",
+            "stop_id": "2020O00082C0",
+            "amostras": 1,
+            "feita_em": 1795269600000,
+            "shape_id": "ca49",
+            "id_veiculo": "B31026",
+            "chegada_prevista": 1795270521000
+          }
+        ],
+        "passagens": [
+          {
+            "veiculo": "B31080",
+            "instante": "2026-11-21T13:00:21.000Z",
+            "disponivel_em": "2026-11-21T13:01:00.000Z"
+          },
+          {
+            "veiculo": "B31003",
+            "instante": "2026-11-21T13:02:45.000Z",
+            "disponivel_em": "2026-11-21T13:03:00.000Z"
+          },
+          {
+            "veiculo": "B31073",
+            "instante": "2026-11-21T13:10:27.000Z",
+            "disponivel_em": "2026-11-21T13:11:00.000Z"
+          },
+          {
+            "veiculo": "B31024",
+            "instante": "2026-11-21T13:17:47.000Z",
+            "disponivel_em": "2026-11-21T13:19:00.000Z"
+          }
+        ],
+        "observado_ate": "2026-11-21T14:00:00.000Z",
+        "fatos_numericos": {
+          "ultima_passagem": "2026-11-21T13:17:47.000Z",
+          "intervalo_tipico_min": 20.5,
+          "intervalo_observado_min": 42.2
+        },
+        "intervalo_tipico": {
+          "stop_id": "2020O00082C0",
+          "amostras": 7,
+          "fallback": true,
+          "shape_id": "ca49",
+          "mediana_s": 1230,
+          "faixa_15min": -1
+        }
+      },
+      "ferramenta": "resumir_evento"
+    }
+  ],
+  "dossie": {
+    "real": "incerto",
+    "pontos": [
+      "2020O00082C0"
+    ],
+    "resumo": "Observado intervalo de 42.2 min sem passagem na linha 483, acima do típico de 20.5 min; há indícios de atraso, porém fallback indica incerteza.",
+    "confianca": 0.72,
+    "gravidade": "media",
+    "evidencias": [
+      "Última passagem às 10:17:47 (42.2 min sem ônibus).",
+      "Intervalo típico 20.5 min (histórico).",
+      "Fallback usado; ausência de passagem não prova falta de serviço.",
+      "6 veículos recentes na linha 483.",
+      "Próximos veículos previstos entre 11:01 e 11:15."
+    ],
+    "alternativa": null,
+    "texto_aviso": "Intervalo maior que o habitual na linha 483; pode haver atraso nas próximas passagens.",
+    "recomendacao": "avisar",
+    "reavaliar_em_min": 30
+  },
+  "erro": null,
+  "consumo": [
+    {
+      "ok": true,
+      "saida": 362,
+      "modelo": "groq/openai/gpt-oss-120b",
+      "entrada": 2783
+    }
+  ],
+  "chamadas_ia": 1,
+  "requisicoes_para_concluir": 1
+}

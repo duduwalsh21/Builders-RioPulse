@@ -1,9 +1,9 @@
 {
-  "verificado_em": "2026-11-28T20:03:45.895Z",
+  "verificado_em": "2026-11-28T21:09:09.357Z",
   "projeto": "lxzvzvvpebycctpikyzo",
   "conexao": "Supabase Transaction Pooler com validação TLS",
-  "bytes": 29423283,
-  "mib": 28.06,
+  "bytes": 30144179,
+  "mib": 28.75,
   "contagens": {
     "linhas": 5,
     "pontos_demo": 630,
@@ -14,9 +14,9 @@
     "calendarios_gtfs": 3,
     "relogio": 1,
     "cartoes_demo": 1,
-    "migrations": 5
+    "migrations": 7
   },
-  "tabelas_publicas": 27,
+  "tabelas_publicas": 29,
   "todas_com_rls": true,
   "somente_leitura": true
 }

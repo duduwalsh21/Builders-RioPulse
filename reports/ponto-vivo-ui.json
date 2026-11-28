@@ -1,0 +1,73 @@
+{
+  "ok": true,
+  "checks": [
+    "API real retorna várias linhas dentro da janela de 20 minutos",
+    "Alerta ativo, atraso, validade e indicação de demonstração antes da lista",
+    "Temas claro/escuro, teclado e persistência; 320, 390, 1440 e 1884 px sem overflow",
+    "GPS e frequência distinguíveis; atraso na linha e minutos aproximados somente no GTFS",
+    "Estado vazio, falha de atualização e recuperação pelo botão Tentar novamente"
+  ],
+  "viewports": [
+    {
+      "name": "desktop",
+      "width": 1440,
+      "documentWidth": 1440,
+      "visibleRows": 5
+    },
+    {
+      "name": "mobile",
+      "width": 390,
+      "documentWidth": 390,
+      "visibleRows": 1
+    },
+    {
+      "name": "user-1884",
+      "width": 1884,
+      "documentWidth": 1884,
+      "visibleRows": 3
+    },
+    {
+      "name": "narrow-320",
+      "width": 320,
+      "documentWidth": 320,
+      "visibleRows": 0
+    },
+    {
+      "name": "desktop-dark",
+      "width": 1440,
+      "documentWidth": 1440,
+      "visibleRows": 5
+    },
+    {
+      "name": "mobile-dark",
+      "width": 390,
+      "documentWidth": 390,
+      "visibleRows": 1
+    },
+    {
+      "name": "user-1884-dark",
+      "width": 1884,
+      "documentWidth": 1884,
+      "visibleRows": 3
+    },
+    {
+      "name": "mixed-sources",
+      "width": 1440,
+      "documentWidth": 1440,
+      "visibleRows": 5
+    }
+  ],
+  "api": {
+    "linhas": [
+      "169",
+      "SV474",
+      "455",
+      "100",
+      "415",
+      "2334",
+      "483"
+    ],
+    "chegadas": 10
+  },
+  "errors": []
+}
