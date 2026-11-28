@@ -24,7 +24,10 @@
     "test:integracao": "node --import tsx scripts/verificar-integracao.ts --demo-local",
     "format:check": "prettier --check \"app/**/*.{ts,tsx,css}\" \"lib/**/*.ts\" \"scripts/*.ts\"",
     "test:ui": "node scripts/verificar-ui.mjs",
-    "test:publico": "node scripts/verificar-telas-publicas.mjs"
+    "test:publico": "node scripts/verificar-telas-publicas.mjs",
+    "supabase": "node scripts/supabase.mjs",
+    "db:verificar": "node --import tsx scripts/verificar-supabase.ts",
+    "preprocess:cidade": "node --import tsx scripts/preprocess-cidade.ts"
   },
   "dependencies": {
     "@ai-sdk/google": "^4.0.128",

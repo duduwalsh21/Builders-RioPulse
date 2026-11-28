@@ -13,6 +13,8 @@ O aplicativo precisa de um servidor Node.js e PostgreSQL. Não use exportação 
 
 ## 1. Preparar o banco remoto
 
+O projeto Rio Pulse já possui um [ambiente Supabase configurado](SUPABASE.md). Nesta máquina, use `npm run supabase` para verificar a base e `npm run supabase -- dev --port 3001` para abrir a aplicação com essa conexão. As instruções abaixo servem para provisionar outro ambiente.
+
 Crie um projeto PostgreSQL no Supabase e copie a conexão do **pooler em modo Transaction**, porta **6543**. O cliente já usa `prepare: false` e no máximo três conexões por instância. O banco local em `localhost` não pode ser acessado pela Vercel.
 
 Em um terminal local, na raiz deste projeto, prepare os dados conforme o README e selecione a conexão remota. Em Bash, a leitura abaixo evita salvar a senha no histórico ou mostrá-la na tela:

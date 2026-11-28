@@ -1,6 +1,7 @@
 import { drizzle } from "drizzle-orm/postgres-js";
 import postgres from "postgres";
 import * as schema from "./schema";
+import { databaseConnection } from "./connection";
 
 const url = process.env.DATABASE_URL;
 if (!url)
@@ -10,10 +11,12 @@ if (!url)
 
 // prepare: false porque o pooler de transação do Supabase não aceita prepared statements.
 // Em dev, reaproveita a conexão entre hot reloads do Next.
+const connection = databaseConnection(url);
 const globalParaDb = globalThis as unknown as { sqlClient?: postgres.Sql };
 export const sqlClient =
   globalParaDb.sqlClient ??
-  postgres(url, {
+  postgres(connection.url, {
+    ssl: connection.ssl,
     prepare: false,
     max: 3,
     idle_timeout: 20,

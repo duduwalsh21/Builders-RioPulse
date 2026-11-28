@@ -1,0 +1,22 @@
+{
+  "verificado_em": "2026-11-28T20:03:45.895Z",
+  "projeto": "lxzvzvvpebycctpikyzo",
+  "conexao": "Supabase Transaction Pooler com validação TLS",
+  "bytes": 29423283,
+  "mib": 28.06,
+  "contagens": {
+    "linhas": 5,
+    "pontos_demo": 630,
+    "registros_gps": 49610,
+    "embarques_sinteticos": 15358,
+    "pontos_municipais": 7694,
+    "padroes_gtfs": 935,
+    "calendarios_gtfs": 3,
+    "relogio": 1,
+    "cartoes_demo": 1,
+    "migrations": 5
+  },
+  "tabelas_publicas": 27,
+  "todas_com_rls": true,
+  "somente_leitura": true
+}
